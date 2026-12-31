@@ -486,6 +486,30 @@
     const STORE_NAME = 'videos';
     const CATEGORIES = ['All', 'Healthy Food', 'Nutrition Guide', 'The Life of Prophet Muhammad (PBUH)', 'School Lessons', 'Science & Math', 'Language Learning', 'History & Culture'];
 
+    // Put your .mp4 files in a "videos" folder on GitHub and list them here so EVERYONE can watch them:
+    const SHARED_VIDEOS = [
+      {
+        id: 'shared_1',
+        title: 'Healthy Food Basics',
+        category: 'Healthy Food',
+        description: 'Replace videos/video1.mp4 with your own uploaded video file in GitHub.',
+        gradient: 'linear-gradient(135deg,#059669,#0284c7)',
+        url: 'videos/video1.mp4',
+        dateLabel: 'Shared',
+        isShared: true,
+      },
+      {
+        id: 'shared_2',
+        title: 'School Lesson 1',
+        category: 'School Lessons',
+        description: 'Replace videos/video2.mp4 with your own uploaded video file in GitHub.',
+        gradient: 'linear-gradient(135deg,#6366f1,#a855f7)',
+        url: 'videos/video2.mp4',
+        dateLabel: 'Shared',
+        isShared: true,
+      },
+    ];
+
     const state = {
       videos: [],
       activeId: null,
@@ -985,6 +1009,9 @@
       const stored = await dbGetAll();
       for (const r of stored) {
         if (r.blob) state.videos.push({ ...r, url: URL.createObjectURL(r.blob) });
+      }
+      for (const sv of SHARED_VIDEOS) {
+        state.videos.push(sv);
       }
       renderHome();
     })();
