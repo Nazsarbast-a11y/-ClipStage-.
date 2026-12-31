@@ -201,7 +201,6 @@
 
       <!-- HOME VIEW -->
       <section id="view-home" class="flex flex-col gap-6">
-        <!-- Welcome Banner -->
         <div class="rounded-3xl p-6 sm:p-8 shadow-xl border border-white/10 text-white" style="background: linear-gradient(125deg, #1e1b4b 0%, #4338ca 55%, #7c3aed 100%);">
           <div class="max-w-2xl">
             <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 backdrop-blur">Your Personal Video Studio</span>
@@ -218,7 +217,6 @@
           </div>
         </div>
 
-        <!-- Quick Stats Row -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="app-surface rounded-2xl p-4">
             <p class="text-[11px] app-muted font-medium">Total Videos</p>
@@ -238,13 +236,11 @@
           </div>
         </div>
 
-        <!-- Filter Chips -->
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <div id="homeCategoryChips" class="flex items-center gap-2 overflow-x-auto thin-scroll pb-1"></div>
           <span id="homeVideoCount" class="text-xs app-muted font-medium">0 videos</span>
         </div>
 
-        <!-- Videos Grid -->
         <div id="homeGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
       </section>
 
@@ -265,7 +261,6 @@
             </div>
           </div>
 
-          <!-- Video Info & Actions -->
           <div id="watchInfoCard" class="hidden app-surface rounded-2xl p-5 flex flex-col gap-3">
             <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
               <div class="min-w-0">
@@ -293,7 +288,6 @@
             <p id="watchDesc" class="text-sm app-muted leading-relaxed"></p>
           </div>
 
-          <!-- Comments & Chat Box -->
           <div class="app-surface rounded-2xl overflow-hidden flex flex-col">
             <div class="px-5 py-3.5 app-border-b flex items-center justify-between">
               <div class="flex items-center gap-2">
@@ -319,7 +313,6 @@
           </div>
         </div>
 
-        <!-- Up Next Queue -->
         <aside class="xl:col-span-4 flex flex-col gap-3">
           <div class="app-surface rounded-2xl overflow-hidden flex flex-col max-h-[720px]">
             <div class="px-4 py-3.5 app-border-b flex items-center justify-between">
@@ -372,7 +365,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="flex flex-col gap-1.5">
               <label for="uploadTitleInput" class="text-xs font-semibold app-muted">Video Name *</label>
-              <input id="uploadTitleInput" type="text" required placeholder="e.g. Weekend Trip Highlights" maxlength="80" class="app-input rounded-xl px-3.5 py-2.5 text-sm" />
+              <input id="uploadTitleInput" type="text" required placeholder="e.g. Healthy Breakfast Ideas" maxlength="80" class="app-input rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
             <div class="flex flex-col gap-1.5">
               <label for="uploadCategorySelect" class="text-xs font-semibold app-muted">Category *</label>
@@ -486,29 +479,8 @@
     const STORE_NAME = 'videos';
     const CATEGORIES = ['All', 'Healthy Food', 'Nutrition Guide', 'The Life of Prophet Muhammad (PBUH)', 'School Lessons', 'Science & Math', 'Language Learning', 'History & Culture'];
 
-    // Put your .mp4 files in a "videos" folder on GitHub and list them here so EVERYONE can watch them:
-    const SHARED_VIDEOS = [
-      {
-        id: 'shared_1',
-        title: 'Healthy Food Basics',
-        category: 'Healthy Food',
-        description: 'Replace videos/video1.mp4 with your own uploaded video file in GitHub.',
-        gradient: 'linear-gradient(135deg,#059669,#0284c7)',
-        url: 'videos/video1.mp4',
-        dateLabel: 'Shared',
-        isShared: true,
-      },
-      {
-        id: 'shared_2',
-        title: 'School Lesson 1',
-        category: 'School Lessons',
-        description: 'Replace videos/video2.mp4 with your own uploaded video file in GitHub.',
-        gradient: 'linear-gradient(135deg,#6366f1,#a855f7)',
-        url: 'videos/video2.mp4',
-        dateLabel: 'Shared',
-        isShared: true,
-      },
-    ];
+    // Add your own videos from your computer (upload them to a "videos" folder on GitHub, then list them here):
+    const SHARED_VIDEOS = [];
 
     const state = {
       videos: [],
@@ -861,7 +833,7 @@
         e.stopPropagation();
         const id = del.getAttribute('data-delete');
         const v = state.videos.find((x) => x.id === id);
-        if (v) URL.revokeObjectURL(v.url);
+        if (v && !v.isShared) URL.revokeObjectURL(v.url);
         state.videos = state.videos.filter((x) => x.id !== id);
         state.savedIds = state.savedIds.filter((s) => s !== id);
         dbDelete(id);
@@ -961,7 +933,6 @@
       renderComments();
     });
 
-    // Upload Studio
     const studioFileInput = document.getElementById('studioFileInput');
     document.getElementById('uploadDropzone').addEventListener('click', () => studioFileInput.click());
     studioFileInput.addEventListener('change', (e) => {
