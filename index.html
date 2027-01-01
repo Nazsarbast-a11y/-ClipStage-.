@@ -190,7 +190,7 @@
         <div class="rounded-3xl p-6 sm:p-8 shadow-xl border border-white/10 text-white" style="background: linear-gradient(125deg, #1e1b4b 0%, #4338ca 55%, #7c3aed 100%);">
           <div class="max-w-2xl">
             <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 backdrop-blur">Community Video Platform</span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 leading-tight">Share YouTube links &amp; videos, rate, like, and discuss together.</h1>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 leading-tight">Share YouTube links &amp; videos, rate, like, track views, and discuss together.</h1>
             <p class="text-sm text-indigo-100/90 mt-2 leading-relaxed">Sign in to upload videos, post comments with 1–5 star ratings, manage your own content, and sync across devices when Cloud Sync is connected.</p>
             <div class="flex flex-wrap items-center gap-3 mt-5">
               <button id="heroUploadBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-indigo-900 font-semibold text-sm hover:bg-indigo-50 transition shadow-md">
@@ -206,7 +206,7 @@
         <!-- Stats -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="app-surface rounded-2xl p-4"><p class="text-[11px] app-muted font-medium">Total Videos</p><p id="statTotalVideos" class="text-2xl font-bold mt-1">0</p></div>
-          <div class="app-surface rounded-2xl p-4"><p class="text-[11px] app-muted font-medium">Saved</p><p id="statSavedVideos" class="text-2xl font-bold mt-1">0</p></div>
+          <div class="app-surface rounded-2xl p-4"><p class="text-[11px] app-muted font-medium">Total Views</p><p id="statTotalViews" class="text-2xl font-bold mt-1">0</p></div>
           <div class="app-surface rounded-2xl p-4"><p class="text-[11px] app-muted font-medium">Total Likes</p><p id="statTotalLikes" class="text-2xl font-bold mt-1">0</p></div>
           <div class="app-surface rounded-2xl p-4"><p class="text-[11px] app-muted font-medium">Comments</p><p id="statTotalComments" class="text-2xl font-bold mt-1">0</p></div>
         </div>
@@ -217,6 +217,7 @@
           <div class="flex items-center gap-2">
             <select id="sortSelect" aria-label="Sort videos" class="app-input rounded-xl px-3 py-1.5 text-xs font-medium">
               <option value="newest">Newest</option>
+              <option value="views">Most Viewed</option>
               <option value="liked">Most Liked</option>
               <option value="rated">Highest Rated</option>
               <option value="title">Title (A–Z)</option>
@@ -423,16 +424,15 @@
       <section id="view-settings" class="hidden max-w-3xl mx-auto flex flex-col gap-5">
         <div>
           <h2 class="text-2xl font-bold tracking-tight">Settings &amp; Cloud Sync</h2>
-          <p class="text-sm app-muted mt-0.5">Connect Supabase so videos, accounts, likes, comments &amp; ratings sync across all phones and emails.</p>
+          <p class="text-sm app-muted mt-0.5">Connect Supabase so videos, accounts, likes, views, comments &amp; ratings sync across all phones and emails.</p>
         </div>
 
-        <!-- Cloud Sync Card -->
         <div class="app-surface rounded-3xl p-6 flex flex-col gap-4 shadow-lg">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="cloud" class="w-4 h-4" style="color: var(--accent);"></i>Online Cloud Sync (Supabase)</h3>
             <span id="cloudBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full app-surface-2 app-muted">Not Connected</span>
           </div>
-          <p class="text-xs app-muted leading-relaxed">GitHub Pages cannot store user data by itself. To make every account, uploaded video, YouTube link, like, rating, and comment shared online across all devices, paste your free Supabase Project URL and Anon Key below:</p>
+          <p class="text-xs app-muted leading-relaxed">Paste your free Supabase Project URL and Anon Public Key below (or hardcode them in <code>DEFAULT_SUPABASE_URL</code> and <code>DEFAULT_SUPABASE_KEY</code> inside <code>index.html</code>) so every user shares the exact same online videos, likes, comments, ratings, and views.</p>
           <div class="grid grid-cols-1 gap-3">
             <input id="sbUrlInput" type="url" placeholder="https://your-project.supabase.co" class="app-input rounded-xl px-3.5 py-2.5 text-sm" />
             <input id="sbKeyInput" type="text" placeholder="Your Supabase anon public key" class="app-input rounded-xl px-3.5 py-2.5 text-sm" />
@@ -443,7 +443,6 @@
           </div>
         </div>
 
-        <!-- Theme & Playback Card -->
         <div class="app-surface rounded-3xl p-6 flex flex-col gap-6 shadow-lg">
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider app-muted mb-3">Appearance Mode</h3>
@@ -521,7 +520,7 @@
   </div>
 
   <script>
-    // Optional: hardcode your Supabase URL & Anon Key here so all visitors connect automatically
+    // PASTE YOUR SUPABASE URL & ANON PUBLIC KEY HERE SO EVERYONE SYNCS AUTOMATICALLY:
     const DEFAULT_SUPABASE_URL = '';
     const DEFAULT_SUPABASE_KEY = '';
 
@@ -542,9 +541,10 @@
       theme: 'dark',
       customBg: '',
       savedIds: [],
-      likes: {},        // { videoId: [userId, ...] }
-      comments: {},     // { videoId: [{ id, author, userId, text, rating, time }] }
-      users: [],        // local fallback users
+      likes: {},
+      comments: {},
+      views: {},
+      users: [],
       currentUser: null,
       authMode: 'login',
       sbUrl: DEFAULT_SUPABASE_URL,
@@ -553,21 +553,22 @@
     };
 
     try {
-      const s = JSON.parse(localStorage.getItem('cs_v4_settings') || '{}');
+      const s = JSON.parse(localStorage.getItem('cs_v5_settings') || '{}');
       if (s.theme) state.theme = s.theme;
       if (s.customBg) state.customBg = s.customBg;
       if (s.sbUrl && !DEFAULT_SUPABASE_URL) state.sbUrl = s.sbUrl;
       if (s.sbKey && !DEFAULT_SUPABASE_KEY) state.sbKey = s.sbKey;
-      state.savedIds = JSON.parse(localStorage.getItem('cs_v4_saved') || '[]');
-      state.likes = JSON.parse(localStorage.getItem('cs_v4_likes') || '{}');
-      state.comments = JSON.parse(localStorage.getItem('cs_v4_comments') || '{}');
-      state.users = JSON.parse(localStorage.getItem('cs_v4_users') || '[]');
-      state.currentUser = JSON.parse(localStorage.getItem('cs_v4_session') || 'null');
+      state.savedIds = JSON.parse(localStorage.getItem('cs_v5_saved') || '[]');
+      state.likes = JSON.parse(localStorage.getItem('cs_v5_likes') || '{}');
+      state.comments = JSON.parse(localStorage.getItem('cs_v5_comments') || '{}');
+      state.views = JSON.parse(localStorage.getItem('cs_v5_views') || '{}');
+      state.users = JSON.parse(localStorage.getItem('cs_v5_users') || '[]');
+      state.currentUser = JSON.parse(localStorage.getItem('cs_v5_session') || 'null');
     } catch {}
 
     function isCloud() { return Boolean(state.sbUrl && state.sbKey); }
     function saveLocal(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
-    function persistSettings() { saveLocal('cs_v4_settings', { theme: state.theme, customBg: state.customBg, sbUrl: state.sbUrl, sbKey: state.sbKey }); }
+    function persistSettings() { saveLocal('cs_v5_settings', { theme: state.theme, customBg: state.customBg, sbUrl: state.sbUrl, sbKey: state.sbKey }); }
 
     function openDB() {
       return new Promise((resolve) => {
@@ -624,8 +625,10 @@
             url: r.video_url || '',
             authorName: r.author_name || 'User',
             userId: r.user_id || '',
+            views: r.views || 0,
             dateLabel: new Date(r.created_at || Date.now()).toLocaleDateString(),
           }));
+          rows.forEach((r) => { state.views[r.id] = r.views || 0; });
         }
         const cRows = await sbFetch('/rest/v1/comments?select=*&order=created_at.asc');
         if (Array.isArray(cRows)) {
@@ -669,6 +672,7 @@
     }
     function renderStars(n) { const f = Math.round(n); return '★'.repeat(f) + '☆'.repeat(5 - f); }
     function likeCount(id) { return (state.likes[id] || []).length; }
+    function viewCount(id) { return state.views[id] || 0; }
     function isLikedByMe(id) { return state.currentUser && (state.likes[id] || []).includes(state.currentUser.id); }
     function isOwner(userId) { return state.currentUser && userId && state.currentUser.id === userId; }
 
@@ -708,11 +712,7 @@
     }
 
     function requireAuth(action) {
-      if (!state.currentUser) {
-        showToast(`Please sign in to ${action}.`);
-        openAuthModal();
-        return false;
-      }
+      if (!state.currentUser) { showToast(`Please sign in to ${action}.`); openAuthModal(); return false; }
       return true;
     }
 
@@ -757,8 +757,9 @@
     function updateStats() {
       const totalLikes = Object.values(state.likes).reduce((a, arr) => a + arr.length, 0);
       const totalComments = Object.values(state.comments).reduce((a, arr) => a + arr.length, 0);
+      const totalViews = state.videos.reduce((a, v) => a + viewCount(v.id), 0);
       document.getElementById('statTotalVideos').textContent = state.videos.length;
-      document.getElementById('statSavedVideos').textContent = state.savedIds.length;
+      document.getElementById('statTotalViews').textContent = totalViews;
       document.getElementById('statTotalLikes').textContent = totalLikes;
       document.getElementById('statTotalComments').textContent = totalComments;
       document.getElementById('navSavedCount').textContent = state.savedIds.length;
@@ -767,6 +768,7 @@
     function cardHTML(v) {
       const isSaved = state.savedIds.includes(v.id);
       const likes = likeCount(v.id);
+      const views = viewCount(v.id);
       const liked = isLikedByMe(v.id);
       const avg = getAvgRating(v.id);
       const ytId = getYouTubeId(v.externalUrl);
@@ -787,7 +789,7 @@
                 <i data-lucide="${isSaved ? 'bookmark-check' : 'bookmark'}" class="w-3.5 h-3.5"></i>
               </button>
             </div>
-            <p class="text-[11px] app-subtle">By ${esc(v.authorName || 'Creator')} · ${esc(v.dateLabel || '')}</p>
+            <p class="text-[11px] app-subtle">By ${esc(v.authorName || 'Creator')} · ${views} view${views === 1 ? '' : 's'} · ${esc(v.dateLabel || '')}</p>
             <p class="text-xs app-muted line-clamp-2 flex-1">${esc(v.description || 'No description added.')}</p>
             <div class="flex items-center justify-between text-[11px] pt-1">
               <span class="text-amber-400 font-semibold">${avg > 0 ? `${renderStars(avg)} (${avg.toFixed(1)})` : 'No ratings yet'}</span>
@@ -819,7 +821,8 @@
         if (q && !(v.title.toLowerCase().includes(q) || (v.description || '').toLowerCase().includes(q) || (v.authorName || '').toLowerCase().includes(q) || v.category.toLowerCase().includes(q))) return false;
         return true;
       });
-      if (state.sortBy === 'liked') list.sort((a, b) => likeCount(b.id) - likeCount(a.id));
+      if (state.sortBy === 'views') list.sort((a, b) => viewCount(b.id) - viewCount(a.id));
+      else if (state.sortBy === 'liked') list.sort((a, b) => likeCount(b.id) - likeCount(a.id));
       else if (state.sortBy === 'rated') list.sort((a, b) => getAvgRating(b.id) - getAvgRating(a.id));
       else if (state.sortBy === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
 
@@ -868,7 +871,7 @@
       document.getElementById('upNextList').innerHTML = state.videos.map((v) => `
         <div data-play="${v.id}" class="flex items-center gap-3 p-2.5 rounded-xl border cursor-pointer ${v.id === state.activeId ? 'badge-accent' : 'app-surface-2 hover:opacity-90'}">
           <div class="w-12 h-9 rounded-lg flex items-center justify-center text-white shrink-0" style="background:${v.gradient || '#6366f1'}"><i data-lucide="play" class="w-3.5 h-3.5"></i></div>
-          <div class="min-w-0 flex-1"><p class="text-xs font-semibold truncate">${esc(v.title)}</p><p class="text-[11px] app-muted truncate">${esc(v.category)}</p></div>
+          <div class="min-w-0 flex-1"><p class="text-xs font-semibold truncate">${esc(v.title)}</p><p class="text-[11px] app-muted truncate">${esc(v.category)} · ${viewCount(v.id)} views</p></div>
         </div>`).join('');
       lucide.createIcons();
     }
@@ -876,10 +879,25 @@
     const videoEl = document.getElementById('videoEl');
     const youtubeEl = document.getElementById('youtubeEl');
 
+    async function incrementView(id) {
+      state.views[id] = (state.views[id] || 0) + 1;
+      saveLocal('cs_v5_views', state.views);
+      if (isCloud()) {
+        try {
+          await sbFetch(`/rest/v1/videos?id=eq.${encodeURIComponent(id)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ views: state.views[id] }),
+          });
+        } catch {}
+      }
+      updateStats();
+    }
+
     function playVideo(id) {
       const v = state.videos.find((x) => x.id === id);
       if (!v) return;
       state.activeId = id;
+      incrementView(id);
       switchView('watch');
       document.getElementById('watchEmpty').classList.add('hidden');
       document.getElementById('watchVideoWrap').classList.remove('hidden');
@@ -908,7 +926,7 @@
 
       document.getElementById('watchTitle').textContent = v.title;
       document.getElementById('watchCategory').textContent = v.category;
-      document.getElementById('watchMeta').textContent = `Uploaded by ${v.authorName || 'Creator'} · ${v.size ? fmtBytes(v.size) + ' · ' : ''}${v.dateLabel || ''}`;
+      document.getElementById('watchMeta').textContent = `Uploaded by ${v.authorName || 'Creator'} · ${viewCount(id)} views · ${v.size ? fmtBytes(v.size) + ' · ' : ''}${v.dateLabel || ''}`;
       document.getElementById('watchDesc').textContent = v.description || 'No description added.';
       document.getElementById('watchLikeCount').textContent = likeCount(id);
       document.getElementById('watchLikeBtn').classList.toggle('text-rose-400', Boolean(isLikedByMe(id)));
@@ -962,7 +980,7 @@
           if (idx === -1) await sbFetch('/rest/v1/likes', { method: 'POST', body: JSON.stringify({ video_id: id, user_id: uid }) });
           else await sbFetch(`/rest/v1/likes?video_id=eq.${encodeURIComponent(id)}&user_id=eq.${encodeURIComponent(uid)}`, { method: 'DELETE' });
         } catch {}
-      } else { saveLocal('cs_v4_likes', state.likes); }
+      } else { saveLocal('cs_v5_likes', state.likes); }
       if (state.activeId === id) {
         document.getElementById('watchLikeCount').textContent = likeCount(id);
         document.getElementById('watchLikeBtn').classList.toggle('text-rose-400', Boolean(isLikedByMe(id)));
@@ -981,13 +999,12 @@
       else { dbDelete(id); }
       state.videos = state.videos.filter((x) => x.id !== id);
       state.savedIds = state.savedIds.filter((s) => s !== id);
-      saveLocal('cs_v4_saved', state.savedIds);
+      saveLocal('cs_v5_saved', state.savedIds);
       if (state.activeId === id) { state.activeId = null; switchView('home'); }
       else { if (state.activeView === 'home') renderHome(); if (state.activeView === 'myvideos') renderMyVideos(); if (state.activeView === 'saved') renderSaved(); }
       showToast('Video deleted.');
     }
 
-    // Event delegation
     document.body.addEventListener('click', async (e) => {
       const nav = e.target.closest('[data-nav]'); if (nav) return switchView(nav.getAttribute('data-nav'));
       const cat = e.target.closest('[data-cat]'); if (cat) { state.activeCategory = cat.getAttribute('data-cat'); return renderHome(); }
@@ -999,7 +1016,7 @@
         const id = save.getAttribute('data-save');
         const idx = state.savedIds.indexOf(id);
         if (idx === -1) state.savedIds.push(id); else state.savedIds.splice(idx, 1);
-        saveLocal('cs_v4_saved', state.savedIds);
+        saveLocal('cs_v5_saved', state.savedIds);
         showToast(idx === -1 ? 'Saved to Favorites' : 'Removed from Saved');
         if (state.activeView === 'home') renderHome();
         if (state.activeView === 'saved') renderSaved();
@@ -1014,13 +1031,12 @@
         if (!target || !isOwner(target.userId)) return showToast('You can only delete your own comments.');
         if (isCloud()) { try { await sbFetch(`/rest/v1/comments?id=eq.${encodeURIComponent(cid)}`, { method: 'DELETE' }); } catch {} }
         state.comments[state.activeId] = state.comments[state.activeId].filter((c) => c.id !== cid);
-        saveLocal('cs_v4_comments', state.comments);
+        saveLocal('cs_v5_comments', state.comments);
         showToast('Comment deleted.');
         return renderComments();
       }
     });
 
-    // Auth controls
     document.getElementById('authHeaderBtn').addEventListener('click', openAuthModal);
     document.getElementById('closeAuthModal').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
     document.getElementById('tabLogin').addEventListener('click', () => {
@@ -1040,12 +1056,8 @@
       document.getElementById('authModalTitle').textContent = 'Create Account';
     });
     document.getElementById('logoutBtn').addEventListener('click', () => {
-      state.currentUser = null;
-      saveLocal('cs_v4_session', null);
-      updateAuthUI();
-      document.getElementById('authModal').classList.add('hidden');
-      renderHome();
-      showToast('Signed out.');
+      state.currentUser = null; saveLocal('cs_v5_session', null); updateAuthUI();
+      document.getElementById('authModal').classList.add('hidden'); renderHome(); showToast('Signed out.');
     });
     document.getElementById('authForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1059,7 +1071,7 @@
           const data = await sbFetch(endpoint, { method: 'POST', body: JSON.stringify({ email, password: pass, data: { name } }) });
           const u = data.user || data;
           state.currentUser = { id: u.id, email: u.email || email, name: u.user_metadata?.name || name, accessToken: data.access_token || '' };
-          saveLocal('cs_v4_session', state.currentUser);
+          saveLocal('cs_v5_session', state.currentUser);
           updateAuthUI();
           document.getElementById('authModal').classList.add('hidden');
           showToast(state.authMode === 'register' ? 'Account created!' : 'Welcome back!');
@@ -1069,36 +1081,29 @@
         if (state.authMode === 'register') {
           if (state.users.some((u) => u.email === email)) return showToast('An account with this email already exists.');
           const newUser = { id: 'u_' + Date.now(), name, email, pass };
-          state.users.push(newUser);
-          saveLocal('cs_v4_users', state.users);
+          state.users.push(newUser); saveLocal('cs_v5_users', state.users);
           state.currentUser = { id: newUser.id, name: newUser.name, email: newUser.email };
-          saveLocal('cs_v4_session', state.currentUser);
+          saveLocal('cs_v5_session', state.currentUser);
         } else {
           const found = state.users.find((u) => u.email === email && u.pass === pass);
           if (!found) return showToast('Invalid email or password.');
           state.currentUser = { id: found.id, name: found.name, email: found.email };
-          saveLocal('cs_v4_session', state.currentUser);
+          saveLocal('cs_v5_session', state.currentUser);
         }
-        updateAuthUI();
-        document.getElementById('authModal').classList.add('hidden');
-        renderHome();
-        showToast(`Welcome, ${state.currentUser.name}!`);
+        updateAuthUI(); document.getElementById('authModal').classList.add('hidden'); renderHome(); showToast(`Welcome, ${state.currentUser.name}!`);
       }
     });
 
-    // Cloud Sync Settings
     document.getElementById('saveCloudBtn').addEventListener('click', async () => {
       state.sbUrl = document.getElementById('sbUrlInput').value.trim();
       state.sbKey = document.getElementById('sbKeyInput').value.trim();
-      persistSettings();
-      updateAuthUI();
+      persistSettings(); updateAuthUI();
       if (isCloud()) { showToast('Cloud connected! Syncing...'); await syncFromCloud(); }
     });
     document.getElementById('clearCloudBtn').addEventListener('click', () => {
       state.sbUrl = ''; state.sbKey = ''; persistSettings(); updateAuthUI(); showToast('Disconnected from cloud.');
     });
 
-    // General controls
     document.getElementById('brandBtn').addEventListener('click', () => switchView('home'));
     document.getElementById('headerUploadBtn').addEventListener('click', () => switchView('upload'));
     document.getElementById('heroUploadBtn').addEventListener('click', () => switchView('upload'));
@@ -1127,7 +1132,7 @@
       if (!state.activeId) return;
       const idx = state.savedIds.indexOf(state.activeId);
       if (idx === -1) state.savedIds.push(state.activeId); else state.savedIds.splice(idx, 1);
-      saveLocal('cs_v4_saved', state.savedIds);
+      saveLocal('cs_v5_saved', state.savedIds);
       const isSaved = state.savedIds.includes(state.activeId);
       document.getElementById('watchSaveLabel').textContent = isSaved ? 'Saved' : 'Save';
       document.getElementById('watchSaveBtn').classList.toggle('badge-accent', isSaved);
@@ -1141,7 +1146,6 @@
       const a = document.createElement('a'); a.href = v.url || v.externalUrl; a.download = `${v.title}.mp4`; a.click();
     });
 
-    // Post comment + star rating
     document.getElementById('commentForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!requireAuth('post a comment and rating')) return;
@@ -1163,13 +1167,12 @@
       }
       if (!state.comments[state.activeId]) state.comments[state.activeId] = [];
       state.comments[state.activeId].push(newC);
-      saveLocal('cs_v4_comments', state.comments);
+      saveLocal('cs_v5_comments', state.comments);
       document.getElementById('commentTextInput').value = '';
       renderComments();
       showToast('Review & rating posted!');
     });
 
-    // Upload / Add Video
     const studioFileInput = document.getElementById('studioFileInput');
     document.getElementById('uploadDropzone').addEventListener('click', () => studioFileInput.click());
     studioFileInput.addEventListener('change', (e) => {
@@ -1213,13 +1216,14 @@
         size: state.stagedFile ? state.stagedFile.size : 0,
         authorName: state.currentUser.name,
         userId: state.currentUser.id,
+        views: 0,
         dateLabel: new Date().toLocaleDateString(),
         blob: finalUrl ? null : state.stagedFile,
       };
 
       if (isCloud() && finalUrl) {
         try {
-          await sbFetch('/rest/v1/videos', { method: 'POST', body: JSON.stringify({ id: rec.id, title: rec.title, category: rec.category, description: rec.description, gradient: rec.gradient, video_url: finalUrl, author_name: rec.authorName, user_id: rec.userId }) });
+          await sbFetch('/rest/v1/videos', { method: 'POST', body: JSON.stringify({ id: rec.id, title: rec.title, category: rec.category, description: rec.description, gradient: rec.gradient, video_url: finalUrl, author_name: rec.authorName, user_id: rec.userId, views: 0 }) });
         } catch {}
       } else { dbSave(rec); }
 
