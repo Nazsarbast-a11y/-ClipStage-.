@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClipStage — Video Studio, YouTube Player &amp; Community</title>
+  <title>ClipStage — Created by Naz Sarbast</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -111,7 +111,6 @@
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
       border-color: color-mix(in srgb, var(--accent) 45%, transparent);
     }
-
     .rate-pill { cursor: pointer; transition: transform 0.12s ease, background-color 0.12s ease; }
     .rate-pill:hover { transform: scale(1.08); }
 
@@ -201,7 +200,7 @@
           </div>
         </div>
 
-        <!-- 4 Dashboard Stats -->
+        <!-- 4 Home Dashboard Stats -->
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
           <div class="app-surface rounded-2xl p-4 flex flex-col gap-1">
             <p class="text-[11px] app-muted font-medium" data-i18n="statTotal">Total Videos</p>
@@ -225,7 +224,6 @@
           </div>
         </div>
 
-        <!-- Chips & Sort -->
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <div id="homeCategoryChips" class="flex items-center gap-2 overflow-x-auto thin-scroll pb-1"></div>
           <div class="flex items-center gap-2">
@@ -408,7 +406,7 @@
               <input id="uploadCreatorInput" type="text" required placeholder="Your name" maxlength="40" class="app-input rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
             <div class="flex flex-col gap-1.5">
-              <label for="uploadCreatorBioInput" class="text-xs font-semibold app-muted">Creator Tag / Bio</label>
+              <label for="uploadCreatorBioInput" class="text-xs font-semibold app-muted">Creator Bio</label>
               <input id="uploadCreatorBioInput" type="text" placeholder="e.g. Teacher, Nutritionist..." maxlength="60" class="app-input rounded-xl px-3.5 py-2.5 text-sm" />
             </div>
           </div>
@@ -430,7 +428,7 @@
       <section id="view-settings" class="hidden max-w-3xl mx-auto w-full flex flex-col gap-5">
         <div>
           <h2 class="text-2xl font-bold tracking-tight" data-i18n="navSettings">Settings</h2>
-          <p class="text-sm app-muted mt-0.5">Language, theme, background color, and admin controls.</p>
+          <p class="text-sm app-muted mt-0.5">Language, theme, background color, and owner controls.</p>
         </div>
 
         <div class="app-surface rounded-3xl p-6 flex flex-col gap-6 shadow-lg">
@@ -469,10 +467,10 @@
           </div>
 
           <div class="app-border-t pt-5 flex flex-col gap-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider app-muted">Admin Mode (ClipStage Creator)</h3>
-            <p class="text-xs app-subtle">Enter the admin passcode to unlock Pin / Unpin comment privileges.</p>
+            <h3 class="text-xs font-bold uppercase tracking-wider app-muted">Owner Mode (Pin Comments)</h3>
+            <p class="text-xs app-subtle">Only the app owner can unlock Pin / Unpin comment privileges.</p>
             <div class="flex items-center gap-2">
-              <input id="adminPassInput" type="password" placeholder="Admin passcode" class="app-input rounded-xl px-3.5 py-2 text-xs flex-1" />
+              <input id="adminPassInput" type="password" placeholder="Owner passcode" class="app-input rounded-xl px-3.5 py-2 text-xs flex-1" />
               <button id="adminUnlockBtn" type="button" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Unlock</button>
               <button id="adminLockBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-semibold">Lock</button>
             </div>
@@ -481,8 +479,8 @@
         </div>
       </section>
 
-      <footer class="mt-auto pt-6 pb-2 text-center text-[11px] app-subtle app-border-t">
-        ClipStage · Created with passion for learning &amp; sharing
+      <footer class="mt-auto pt-6 pb-2 text-center text-xs app-subtle app-border-t font-medium">
+        Created by Naz Sarbast · ClipStage
       </footer>
     </main>
   </div>
@@ -553,7 +551,7 @@
       }
     };
 
-    const DB_NAME = 'ClipStageV6DB';
+    const DB_NAME = 'ClipStageV7DB';
     const STORE_NAME = 'videos';
     const CATEGORIES = ['All', 'Healthy Food', 'Nutrition Guide', 'The Life of Prophet Muhammad (PBUH)', 'School Lessons', 'Science & Math', 'Language Learning', 'History & Culture'];
 
@@ -574,7 +572,8 @@
       profile: { id: 'p_' + Date.now(), name: 'Guest', avatarData: '', avatarGrad: 'linear-gradient(135deg,#6366f1,#a855f7)' },
       savedIds: [],
       savesCount: {},
-      likes: {},
+      likedIds: [],
+      likesCount: {},
       comments: {},
       views: {},
       openMenuCommentId: null,
@@ -582,23 +581,24 @@
     };
 
     try {
-      const s = JSON.parse(localStorage.getItem('cs_v6_settings') || '{}');
+      const s = JSON.parse(localStorage.getItem('cs_v7_settings') || '{}');
       if (s.theme) state.theme = s.theme;
       if (s.lang) state.lang = s.lang;
       if (s.customBg) state.customBg = s.customBg;
       if (s.isAdmin) state.isAdmin = s.isAdmin;
-      const p = JSON.parse(localStorage.getItem('cs_v6_profile') || 'null');
-      if (p && p.id) state.profile = p; else localStorage.setItem('cs_v6_profile', JSON.stringify(state.profile));
-      state.savedIds = JSON.parse(localStorage.getItem('cs_v6_saved') || '[]');
-      state.savesCount = JSON.parse(localStorage.getItem('cs_v6_saves_count') || '{}');
-      state.likes = JSON.parse(localStorage.getItem('cs_v6_likes') || '{}');
-      state.comments = JSON.parse(localStorage.getItem('cs_v6_comments') || '{}');
-      state.views = JSON.parse(localStorage.getItem('cs_v6_views') || '{}');
+      const p = JSON.parse(localStorage.getItem('cs_v7_profile') || 'null');
+      if (p && p.id) state.profile = p; else localStorage.setItem('cs_v7_profile', JSON.stringify(state.profile));
+      state.savedIds = JSON.parse(localStorage.getItem('cs_v7_saved') || '[]');
+      state.savesCount = JSON.parse(localStorage.getItem('cs_v7_saves_count') || '{}');
+      state.likedIds = JSON.parse(localStorage.getItem('cs_v7_liked_ids') || '[]');
+      state.likesCount = JSON.parse(localStorage.getItem('cs_v7_likes_count') || '{}');
+      state.comments = JSON.parse(localStorage.getItem('cs_v7_comments') || '{}');
+      state.views = JSON.parse(localStorage.getItem('cs_v7_views') || '{}');
     } catch {}
 
     function isCloud() { return Boolean(DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_KEY); }
     function saveLocal(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
-    function persistSettings() { saveLocal('cs_v6_settings', { theme: state.theme, lang: state.lang, customBg: state.customBg, isAdmin: state.isAdmin }); }
+    function persistSettings() { saveLocal('cs_v7_settings', { theme: state.theme, lang: state.lang, customBg: state.customBg, isAdmin: state.isAdmin }); }
 
     function openDB() {
       return new Promise((resolve) => {
@@ -646,7 +646,7 @@
       const list = (state.comments[id] || []).filter((c) => c.rating > 0);
       return list.length ? list.reduce((a, c) => a + c.rating, 0) / list.length : 0;
     }
-    function likeCount(id) { return state.likes[id] || 0; }
+    function likeCount(id) { return state.likesCount[id] || 0; }
     function saveCount(id) { return state.savesCount[id] || 0; }
     function viewCount(id) { return state.views[id] || 0; }
     function isMyProfile(pid) { return pid && pid === state.profile.id; }
@@ -687,7 +687,7 @@
         b.classList.toggle('app-surface-2', !a);
       });
       document.getElementById('adminLockBtn').classList.toggle('hidden', !state.isAdmin);
-      document.getElementById('adminStatusText').textContent = state.isAdmin ? 'Admin unlocked: you can pin/unpin any comment.' : 'Admin locked.';
+      document.getElementById('adminStatusText').textContent = state.isAdmin ? 'Owner mode unlocked: you can pin/unpin any comment.' : 'Owner mode locked.';
       persistSettings();
       lucide.createIcons();
     }
@@ -754,8 +754,24 @@
       document.getElementById('statMostSavedCard').onclick = bySaves ? () => playVideo(bySaves.id) : null;
     }
 
+    function toggleLike(id) {
+      const idx = state.likedIds.indexOf(id);
+      if (idx === -1) { state.likedIds.push(id); state.likesCount[id] = (state.likesCount[id] || 0) + 1; }
+      else { state.likedIds.splice(idx, 1); state.likesCount[id] = Math.max(0, (state.likesCount[id] || 1) - 1); }
+      saveLocal('cs_v7_liked_ids', state.likedIds);
+      saveLocal('cs_v7_likes_count', state.likesCount);
+      if (state.activeId === id) {
+        document.getElementById('watchLikeCount').textContent = likeCount(id);
+        document.getElementById('watchLikeBtn').classList.toggle('text-rose-400', state.likedIds.includes(id));
+      }
+      if (state.activeView === 'home') renderHome();
+      if (state.activeView === 'saved') renderSaved();
+      updateStats();
+    }
+
     function cardHTML(v) {
       const isSaved = state.savedIds.includes(v.id);
+      const isLiked = state.likedIds.includes(v.id);
       const likes = likeCount(v.id);
       const views = viewCount(v.id);
       const avg = getAvgRating(v.id);
@@ -786,7 +802,7 @@
               <button type="button" data-play="${v.id}" class="flex-1 py-2 rounded-xl btn-accent text-xs font-semibold flex items-center justify-center gap-1.5">
                 <i data-lucide="play" class="w-3.5 h-3.5"></i> Watch
               </button>
-              <button type="button" data-like="${v.id}" class="px-2.5 h-8 rounded-xl app-surface-2 text-xs font-medium flex items-center gap-1">
+              <button type="button" data-like="${v.id}" class="px-2.5 h-8 rounded-xl text-xs font-medium flex items-center gap-1 ${isLiked ? 'bg-rose-500/20 text-rose-400' : 'app-surface-2'}">
                 <i data-lucide="heart" class="w-3.5 h-3.5"></i> ${likes}
               </button>
               ${(isMyProfile(v.creatorId) || state.isAdmin) ? `
@@ -860,8 +876,13 @@
       const v = state.videos.find((x) => x.id === id);
       if (!v) return;
       state.activeId = id;
-      state.views[id] = (state.views[id] || 0) + 1;
-      saveLocal('cs_v6_views', state.views);
+
+      // View-counting rule: watching your own video does NOT increase views
+      if (!isMyProfile(v.creatorId)) {
+        state.views[id] = (state.views[id] || 0) + 1;
+        saveLocal('cs_v7_views', state.views);
+      }
+
       switchView('watch');
       document.getElementById('watchEmpty').classList.add('hidden');
       document.getElementById('watchVideoWrap').classList.remove('hidden');
@@ -894,6 +915,7 @@
       document.getElementById('watchCreatorBio').textContent = v.creatorBio || '';
       document.getElementById('watchDesc').textContent = v.description || 'No description added.';
       document.getElementById('watchLikeCount').textContent = likeCount(id);
+      document.getElementById('watchLikeBtn').classList.toggle('text-rose-400', state.likedIds.includes(id));
       document.getElementById('watchDeleteBtn').classList.toggle('hidden', !(isMyProfile(v.creatorId) || state.isAdmin));
       const isSaved = state.savedIds.includes(id);
       document.getElementById('watchSaveLabel').textContent = isSaved ? 'Saved' : 'Save';
@@ -961,6 +983,7 @@
       const openCat = e.target.closest('[data-open-cat]'); if (openCat) { state.activeCategory = openCat.getAttribute('data-open-cat'); return switchView('home'); }
       const play = e.target.closest('[data-play]'); if (play) return playVideo(play.getAttribute('data-play'));
       const rate = e.target.closest('[data-rate]'); if (rate) { state.selectedRating = parseInt(rate.getAttribute('data-rate'), 10); return renderRatingPicker(); }
+      const like = e.target.closest('[data-like]'); if (like) { e.stopPropagation(); return toggleLike(like.getAttribute('data-like')); }
 
       const save = e.target.closest('[data-save]');
       if (save) {
@@ -969,18 +992,8 @@
         const idx = state.savedIds.indexOf(id);
         if (idx === -1) { state.savedIds.push(id); state.savesCount[id] = (state.savesCount[id] || 0) + 1; }
         else { state.savedIds.splice(idx, 1); state.savesCount[id] = Math.max(0, (state.savesCount[id] || 1) - 1); }
-        saveLocal('cs_v6_saved', state.savedIds); saveLocal('cs_v6_saves_count', state.savesCount);
+        saveLocal('cs_v7_saved', state.savedIds); saveLocal('cs_v7_saves_count', state.savesCount);
         showToast(idx === -1 ? 'Saved!' : 'Removed from Saved');
-        if (state.activeView === 'home') renderHome(); if (state.activeView === 'saved') renderSaved();
-        return updateStats();
-      }
-
-      const like = e.target.closest('[data-like]');
-      if (like) {
-        e.stopPropagation();
-        const id = like.getAttribute('data-like');
-        state.likes[id] = (state.likes[id] || 0) + 1;
-        saveLocal('cs_v6_likes', state.likes);
         if (state.activeView === 'home') renderHome(); if (state.activeView === 'saved') renderSaved();
         return updateStats();
       }
@@ -994,7 +1007,7 @@
         if (v.url && v.blob) URL.revokeObjectURL(v.url);
         state.videos = state.videos.filter((x) => x.id !== id);
         state.savedIds = state.savedIds.filter((s) => s !== id);
-        dbDelete(id); saveLocal('cs_v6_saved', state.savedIds);
+        dbDelete(id); saveLocal('cs_v7_saved', state.savedIds);
         if (state.activeId === id) { state.activeId = null; switchView('home'); }
         else { if (state.activeView === 'home') renderHome(); if (state.activeView === 'saved') renderSaved(); }
         return showToast('Video deleted.');
@@ -1014,7 +1027,7 @@
         const c = (state.comments[state.activeId] || []).find((x) => x.id === cid);
         if (!c || !isMyProfile(c.profileId)) return;
         const updated = prompt('Edit your comment:', c.text);
-        if (updated !== null && updated.trim()) { c.text = updated.trim(); saveLocal('cs_v6_comments', state.comments); showToast('Comment updated.'); }
+        if (updated !== null && updated.trim()) { c.text = updated.trim(); saveLocal('cs_v7_comments', state.comments); showToast('Comment updated.'); }
         state.openMenuCommentId = null;
         return renderComments();
       }
@@ -1023,7 +1036,7 @@
       if (delCmt && state.activeId) {
         const cid = delCmt.getAttribute('data-del-cmt');
         state.comments[state.activeId] = (state.comments[state.activeId] || []).filter((c) => !(c.id === cid && isMyProfile(c.profileId)));
-        saveLocal('cs_v6_comments', state.comments);
+        saveLocal('cs_v7_comments', state.comments);
         state.openMenuCommentId = null;
         showToast('Comment deleted.');
         return renderComments();
@@ -1034,7 +1047,7 @@
         const cid = pinCmt.getAttribute('data-pin-cmt');
         const c = (state.comments[state.activeId] || []).find((x) => x.id === cid);
         if (c) c.pinned = !c.pinned;
-        saveLocal('cs_v6_comments', state.comments);
+        saveLocal('cs_v7_comments', state.comments);
         state.openMenuCommentId = null;
         showToast(c?.pinned ? 'Comment pinned!' : 'Comment unpinned.');
         return renderComments();
@@ -1045,7 +1058,7 @@
         const cid = heartCmt.getAttribute('data-heart-cmt');
         const c = (state.comments[state.activeId] || []).find((x) => x.id === cid);
         if (c) c.creatorHeart = !c.creatorHeart;
-        saveLocal('cs_v6_comments', state.comments);
+        saveLocal('cs_v7_comments', state.comments);
         state.openMenuCommentId = null;
         return renderComments();
       }
@@ -1058,7 +1071,7 @@
         if (c && text && text.trim()) {
           if (!c.replies) c.replies = [];
           c.replies.push({ author: state.profile.name, text: text.trim() });
-          saveLocal('cs_v6_comments', state.comments);
+          saveLocal('cs_v7_comments', state.comments);
         }
         state.openMenuCommentId = null;
         return renderComments();
@@ -1085,7 +1098,7 @@
     }));
     document.getElementById('saveProfileBtn').addEventListener('click', () => {
       state.profile.name = document.getElementById('profileNameInput').value.trim() || 'Guest';
-      saveLocal('cs_v6_profile', state.profile);
+      saveLocal('cs_v7_profile', state.profile);
       updateProfileUI();
       document.getElementById('profileModal').classList.add('hidden');
       showToast('Profile saved!');
@@ -1124,23 +1137,18 @@
     document.querySelectorAll('[data-bg-preset]').forEach((b) => b.addEventListener('click', () => { state.customBg = b.getAttribute('data-bg-preset'); applyTheme(); }));
     document.getElementById('resetBgBtn').addEventListener('click', () => { state.customBg = ''; applyTheme(); });
     document.getElementById('adminUnlockBtn').addEventListener('click', () => {
-      if (document.getElementById('adminPassInput').value === ADMIN_PASSCODE) { state.isAdmin = true; applyTheme(); showToast('Admin mode unlocked!'); }
+      if (document.getElementById('adminPassInput').value === ADMIN_PASSCODE) { state.isAdmin = true; applyTheme(); showToast('Owner mode unlocked!'); }
       else showToast('Incorrect passcode.');
     });
-    document.getElementById('adminLockBtn').addEventListener('click', () => { state.isAdmin = false; applyTheme(); showToast('Admin mode locked.'); });
+    document.getElementById('adminLockBtn').addEventListener('click', () => { state.isAdmin = false; applyTheme(); showToast('Owner mode locked.'); });
 
-    document.getElementById('watchLikeBtn').addEventListener('click', () => {
-      if (!state.activeId) return;
-      state.likes[state.activeId] = (state.likes[state.activeId] || 0) + 1;
-      document.getElementById('watchLikeCount').textContent = state.likes[state.activeId];
-      saveLocal('cs_v6_likes', state.likes); updateStats();
-    });
+    document.getElementById('watchLikeBtn').addEventListener('click', () => { if (state.activeId) toggleLike(state.activeId); });
     document.getElementById('watchSaveBtn').addEventListener('click', () => {
       if (!state.activeId) return;
       const idx = state.savedIds.indexOf(state.activeId);
       if (idx === -1) { state.savedIds.push(state.activeId); state.savesCount[state.activeId] = (state.savesCount[state.activeId] || 0) + 1; }
       else { state.savedIds.splice(idx, 1); state.savesCount[state.activeId] = Math.max(0, (state.savesCount[state.activeId] || 1) - 1); }
-      saveLocal('cs_v6_saved', state.savedIds); saveLocal('cs_v6_saves_count', state.savesCount);
+      saveLocal('cs_v7_saved', state.savedIds); saveLocal('cs_v7_saves_count', state.savesCount);
       const isSaved = state.savedIds.includes(state.activeId);
       document.getElementById('watchSaveLabel').textContent = isSaved ? 'Saved' : 'Save';
       document.getElementById('watchSaveBtn').classList.toggle('badge-accent', isSaved);
@@ -1181,7 +1189,7 @@
         replies: [],
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       });
-      saveLocal('cs_v6_comments', state.comments);
+      saveLocal('cs_v7_comments', state.comments);
       document.getElementById('commentTextInput').value = '';
       renderComments();
       showToast('Comment & rating posted!');
