@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClipStage — Modern Video Studio &amp; Community Player</title>
+  <title>ClipStage — Video Studio, YouTube Player &amp; Ratings</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,7 @@
   <style>
     :root {
       --bg-app: #080a0f;
-      --bg-header: rgba(11, 14, 21, 0.88);
+      --bg-header: rgba(11, 14, 21, 0.9);
       --bg-sidebar: #0c0f17;
       --bg-surface: #121722;
       --bg-surface-2: #192030;
@@ -31,7 +31,7 @@
 
     body[data-theme="light"] {
       --bg-app: #f3f5fa;
-      --bg-header: rgba(255, 255, 255, 0.9);
+      --bg-header: rgba(255, 255, 255, 0.92);
       --bg-sidebar: #ffffff;
       --bg-surface: #ffffff;
       --bg-surface-2: #f1f5f9;
@@ -117,6 +117,9 @@
       border-color: color-mix(in srgb, var(--accent) 45%, transparent);
     }
 
+    .star-btn { cursor: pointer; transition: transform 0.12s ease; }
+    .star-btn:hover { transform: scale(1.18); }
+
     .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
     .thin-scroll::-webkit-scrollbar-track { background: transparent; }
     .thin-scroll::-webkit-scrollbar-thumb { background: var(--slider-track); border-radius: 9999px; }
@@ -132,7 +135,7 @@
         </div>
         <div class="hidden sm:block">
           <p class="text-sm font-extrabold tracking-tight leading-none">ClipStage</p>
-          <p class="text-[10px] app-muted mt-0.5 leading-none">Video Studio &amp; Library</p>
+          <p class="text-[10px] app-muted mt-0.5 leading-none">Video &amp; YouTube Studio</p>
         </div>
       </button>
 
@@ -146,15 +149,15 @@
           <i data-lucide="moon" class="w-4 h-4"></i>
         </button>
         <button id="headerUploadBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl btn-gradient text-xs sm:text-sm font-semibold shadow-sm transition">
-          <i data-lucide="upload" class="w-4 h-4"></i>
-          <span class="hidden md:inline">Upload Video</span>
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden md:inline">Add Video</span>
         </button>
       </div>
     </div>
   </header>
 
   <div class="flex-1 flex flex-col lg:flex-row min-h-0">
-    <!-- Sidebar Navigation -->
+    <!-- Sidebar -->
     <aside class="app-sidebar lg:w-60 shrink-0 px-3 py-3 lg:py-5 flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-x-visible thin-scroll">
       <button type="button" data-nav="home" class="nav-btn active flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition">
         <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
@@ -175,7 +178,7 @@
       </button>
       <button type="button" data-nav="upload" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition">
         <i data-lucide="cloud-upload" class="w-4 h-4 shrink-0"></i>
-        <span>Upload Studio</span>
+        <span>Add / Upload</span>
       </button>
 
       <div class="hidden lg:block my-2 app-border-t"></div>
@@ -184,16 +187,6 @@
         <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
         <span>Settings</span>
       </button>
-
-      <div class="hidden lg:block mt-auto pt-4">
-        <div class="app-surface-2 rounded-2xl p-3.5">
-          <div class="flex items-center gap-2 mb-1">
-            <i data-lucide="database" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
-            <span class="text-xs font-semibold">Saved Locally</span>
-          </div>
-          <p class="text-[11px] app-muted leading-relaxed">Uploaded videos stay stored in this browser using IndexedDB so they remain when you return.</p>
-        </div>
-      </div>
     </aside>
 
     <!-- Main Content -->
@@ -203,27 +196,28 @@
       <section id="view-home" class="flex flex-col gap-6">
         <div class="rounded-3xl p-6 sm:p-8 shadow-xl border border-white/10 text-white" style="background: linear-gradient(125deg, #1e1b4b 0%, #4338ca 55%, #7c3aed 100%);">
           <div class="max-w-2xl">
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 backdrop-blur">Your Personal Video Studio</span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 leading-tight">Watch, organize, save &amp; discuss your videos with full sound.</h1>
-            <p class="text-sm text-indigo-100/90 mt-2 leading-relaxed">Upload any clip with a custom title, description, and category. Everything stays saved in your browser so you can pick up right where you left off.</p>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 backdrop-blur">YouTube + Local Videos</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-3 leading-tight">Watch, rate, like &amp; organize educational videos in one place.</h1>
+            <p class="text-sm text-indigo-100/90 mt-2 leading-relaxed">Upload your own clips or paste any YouTube or MP4 link with a title, description, and category.</p>
             <div class="flex flex-wrap items-center gap-3 mt-5">
               <button id="heroUploadBtn" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-indigo-900 font-semibold text-sm hover:bg-indigo-50 transition shadow-md">
-                <i data-lucide="upload" class="w-4 h-4"></i> Upload a Video
+                <i data-lucide="plus" class="w-4 h-4"></i> Add Video or Link
               </button>
               <button id="heroBrowseBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm backdrop-blur transition">
-                <i data-lucide="layout-grid" class="w-4 h-4"></i> Browse Categories
+                <i data-lucide="layout-grid" class="w-4 h-4"></i> Categories
               </button>
             </div>
           </div>
         </div>
 
+        <!-- Stats -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="app-surface rounded-2xl p-4">
             <p class="text-[11px] app-muted font-medium">Total Videos</p>
             <p id="statTotalVideos" class="text-2xl font-bold mt-1">0</p>
           </div>
           <div class="app-surface rounded-2xl p-4">
-            <p class="text-[11px] app-muted font-medium">Saved Favorites</p>
+            <p class="text-[11px] app-muted font-medium">Saved</p>
             <p id="statSavedVideos" class="text-2xl font-bold mt-1">0</p>
           </div>
           <div class="app-surface rounded-2xl p-4">
@@ -236,9 +230,18 @@
           </div>
         </div>
 
+        <!-- Chips & Sort -->
         <div class="flex items-center justify-between gap-3 flex-wrap">
           <div id="homeCategoryChips" class="flex items-center gap-2 overflow-x-auto thin-scroll pb-1"></div>
-          <span id="homeVideoCount" class="text-xs app-muted font-medium">0 videos</span>
+          <div class="flex items-center gap-2">
+            <select id="sortSelect" aria-label="Sort videos" class="app-input rounded-xl px-3 py-1.5 text-xs font-medium">
+              <option value="newest">Newest</option>
+              <option value="liked">Most Liked</option>
+              <option value="rated">Highest Rated</option>
+              <option value="title">Title (A–Z)</option>
+            </select>
+            <span id="homeVideoCount" class="text-xs app-muted font-medium whitespace-nowrap">0 videos</span>
+          </div>
         </div>
 
         <div id="homeGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
@@ -253,11 +256,12 @@
                 <i data-lucide="film" class="w-7 h-7"></i>
               </div>
               <p class="text-base font-semibold">No video selected</p>
-              <p class="text-sm app-muted mt-1">Upload a video or pick one from Home to start watching.</p>
-              <button type="button" data-nav="upload" class="mt-4 px-4 py-2 rounded-xl btn-gradient text-sm font-semibold">Go to Upload Studio</button>
+              <p class="text-sm app-muted mt-1">Add a YouTube link or upload a video to start watching.</p>
+              <button type="button" data-nav="upload" class="mt-4 px-4 py-2 rounded-xl btn-gradient text-sm font-semibold">Add a Video</button>
             </div>
             <div id="watchVideoWrap" class="hidden bg-black aspect-video">
               <video id="videoEl" class="w-full h-full object-contain" playsinline controls preload="metadata"></video>
+              <iframe id="youtubeEl" class="hidden w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
           </div>
 
@@ -266,7 +270,8 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap mb-1.5">
                   <span id="watchCategory" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full badge-accent">Category</span>
-                  <span id="watchDate" class="text-[11px] app-subtle"></span>
+                  <span id="watchTypeBadge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full app-surface-2 app-muted">Video</span>
+                  <span id="watchAvgRating" class="text-[11px] font-semibold text-amber-400"></span>
                 </div>
                 <h2 id="watchTitle" class="text-xl font-bold tracking-tight">—</h2>
                 <p id="watchMeta" class="text-xs app-muted mt-1">—</p>
@@ -280,6 +285,9 @@
                   <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
                   <span id="watchSaveLabel">Save</span>
                 </button>
+                <button id="watchShareBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl app-surface-2 hover:opacity-85 text-xs font-semibold transition">
+                  <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Share
+                </button>
                 <button id="watchDownloadBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl btn-accent text-xs font-semibold transition">
                   <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
                 </button>
@@ -288,25 +296,41 @@
             <p id="watchDesc" class="text-sm app-muted leading-relaxed"></p>
           </div>
 
+          <!-- Comments & Star Rating Box -->
           <div class="app-surface rounded-2xl overflow-hidden flex flex-col">
             <div class="px-5 py-3.5 app-border-b flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <i data-lucide="message-square" class="w-4 h-4" style="color: var(--accent);"></i>
-                <h3 class="text-sm font-semibold">Comments &amp; Chat</h3>
+                <h3 class="text-sm font-semibold">Comments &amp; Ratings</h3>
                 <span id="commentCount" class="text-[11px] font-semibold px-2 py-0.5 rounded-full app-surface-2 app-muted">0</span>
               </div>
-              <span class="text-[11px] app-subtle">Click a timestamp to jump</span>
+              <span id="commentAvgLabel" class="text-xs font-semibold text-amber-400"></span>
             </div>
-            <div id="commentsList" class="p-4 flex flex-col gap-3 max-h-64 overflow-y-auto thin-scroll">
-              <p id="commentsEmpty" class="text-xs app-subtle text-center py-6">No comments yet. Share your thoughts below!</p>
+
+            <div id="commentsList" class="p-4 flex flex-col gap-3 max-h-72 overflow-y-auto thin-scroll">
+              <p id="commentsEmpty" class="text-xs app-subtle text-center py-6">No comments yet. Be the first to rate and comment!</p>
             </div>
-            <form id="commentForm" class="p-3.5 app-border-t flex flex-col sm:flex-row gap-2">
-              <input id="commentAuthorInput" type="text" placeholder="Your name" maxlength="24" class="app-input rounded-xl px-3 py-2 text-xs sm:w-32 shrink-0" />
-              <div class="flex-1 flex gap-2">
-                <input id="commentTextInput" type="text" placeholder="Write a comment..." maxlength="500" class="app-input rounded-xl px-3.5 py-2 text-sm flex-1 min-w-0" />
-                <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-gradient text-sm font-semibold shrink-0 transition">
+
+            <form id="commentForm" class="p-4 app-border-t flex flex-col gap-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-semibold app-muted">Your Rating:</span>
+                  <div id="starPicker" class="flex items-center gap-1 text-lg">
+                    <button type="button" data-star="1" class="star-btn text-amber-400">★</button>
+                    <button type="button" data-star="2" class="star-btn text-amber-400">★</button>
+                    <button type="button" data-star="3" class="star-btn text-amber-400">★</button>
+                    <button type="button" data-star="4" class="star-btn text-amber-400">★</button>
+                    <button type="button" data-star="5" class="star-btn text-amber-400">★</button>
+                  </div>
+                  <span id="selectedStarLabel" class="text-xs app-subtle">5 / 5</span>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="commentAuthorInput" type="text" placeholder="Your name" maxlength="24" class="app-input rounded-xl px-3 py-2 text-xs sm:w-36 shrink-0" />
+                <input id="commentTextInput" type="text" placeholder="Write a comment or review..." maxlength="500" class="app-input rounded-xl px-3.5 py-2 text-sm flex-1 min-w-0" />
+                <button type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl btn-gradient text-sm font-semibold shrink-0 transition">
                   <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                  <span class="hidden sm:inline">Post</span>
+                  <span>Post</span>
                 </button>
               </div>
             </form>
@@ -345,20 +369,35 @@
         <div id="savedGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
       </section>
 
-      <!-- UPLOAD STUDIO VIEW -->
+      <!-- ADD / UPLOAD STUDIO VIEW -->
       <section id="view-upload" class="hidden max-w-3xl mx-auto flex flex-col gap-5">
         <div>
-          <h2 class="text-2xl font-bold tracking-tight">Upload Studio</h2>
-          <p class="text-sm app-muted mt-0.5">Give your video a name, description, category, and cover color. It will stay saved in this browser.</p>
+          <h2 class="text-2xl font-bold tracking-tight">Add / Upload Video</h2>
+          <p class="text-sm app-muted mt-0.5">Paste a YouTube or direct video URL, OR upload a video file from your device.</p>
         </div>
 
         <form id="uploadForm" class="app-surface rounded-3xl p-6 sm:p-8 flex flex-col gap-5 shadow-lg">
-          <div id="uploadDropzone" class="rounded-2xl border-2 border-dashed app-border app-surface-2 p-8 text-center cursor-pointer hover:opacity-95 transition">
-            <input id="studioFileInput" type="file" accept="video/*" class="hidden" />
-            <div class="w-14 h-14 rounded-2xl btn-gradient flex items-center justify-center mx-auto mb-3 shadow-md">
-              <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+          <!-- URL Field -->
+          <div class="flex flex-col gap-1.5">
+            <label for="uploadUrlInput" class="text-xs font-semibold app-muted">Video URL (YouTube or direct .mp4 link)</label>
+            <div class="relative">
+              <i data-lucide="link" class="w-4 h-4 app-subtle absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="uploadUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=... or https://example.com/video.mp4" class="app-input w-full rounded-xl pl-10 pr-4 py-2.5 text-sm" />
             </div>
-            <p id="selectedFileLabel" class="text-sm font-semibold">Click to choose a video or drag &amp; drop here</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="h-px flex-1" style="background: var(--border-color);"></div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider app-subtle">OR UPLOAD A FILE</span>
+            <div class="h-px flex-1" style="background: var(--border-color);"></div>
+          </div>
+
+          <div id="uploadDropzone" class="rounded-2xl border-2 border-dashed app-border app-surface-2 p-6 text-center cursor-pointer hover:opacity-95 transition">
+            <input id="studioFileInput" type="file" accept="video/*" class="hidden" />
+            <div class="w-12 h-12 rounded-2xl btn-gradient flex items-center justify-center mx-auto mb-2.5 shadow-md">
+              <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+            </div>
+            <p id="selectedFileLabel" class="text-sm font-semibold">Click to choose a video file from your device</p>
             <p class="text-xs app-muted mt-1">MP4, WebM, MOV, or OGG with sound</p>
           </div>
 
@@ -457,10 +496,6 @@
               <span class="text-sm font-medium">Resume from last position</span>
               <input id="settingResume" type="checkbox" checked class="w-4 h-4 accent-indigo-500 cursor-pointer" />
             </label>
-            <label class="flex items-center justify-between gap-3 cursor-pointer">
-              <span class="text-sm font-medium">Attach timestamp to comments</span>
-              <input id="settingTimestamp" type="checkbox" checked class="w-4 h-4 accent-indigo-500 cursor-pointer" />
-            </label>
           </div>
         </div>
       </section>
@@ -479,7 +514,7 @@
     const STORE_NAME = 'videos';
     const CATEGORIES = ['All', 'Healthy Food', 'Nutrition Guide', 'The Life of Prophet Muhammad (PBUH)', 'School Lessons', 'Science & Math', 'Language Learning', 'History & Culture'];
 
-    // Add your own videos from your computer (upload them to a "videos" folder on GitHub, then list them here):
+    // Optional: list shared YouTube URLs or videos/file.mp4 files here so everyone sees them
     const SHARED_VIDEOS = [];
 
     const state = {
@@ -487,14 +522,15 @@
       activeId: null,
       activeView: 'home',
       activeCategory: 'All',
+      sortBy: 'newest',
       searchQuery: '',
       stagedFile: null,
       stagedGrad: 'linear-gradient(135deg,#6366f1,#a855f7)',
+      selectedRating: 5,
       theme: 'dark',
       customBg: '',
       autoplayNext: true,
       resumePlayback: true,
-      attachTimestamp: true,
       savedIds: [],
       likes: {},
       comments: {},
@@ -503,26 +539,24 @@
     };
 
     try {
-      const s = JSON.parse(localStorage.getItem('clipstage_pro_settings') || '{}');
+      const s = JSON.parse(localStorage.getItem('clipstage_v3_settings') || '{}');
       if (s.theme) state.theme = s.theme;
       if (s.customBg) state.customBg = s.customBg;
       if (typeof s.autoplayNext === 'boolean') state.autoplayNext = s.autoplayNext;
       if (typeof s.resumePlayback === 'boolean') state.resumePlayback = s.resumePlayback;
-      if (typeof s.attachTimestamp === 'boolean') state.attachTimestamp = s.attachTimestamp;
-      state.savedIds = JSON.parse(localStorage.getItem('clipstage_pro_saved') || '[]');
-      state.likes = JSON.parse(localStorage.getItem('clipstage_pro_likes') || '{}');
-      state.comments = JSON.parse(localStorage.getItem('clipstage_pro_comments') || '{}');
-      state.positions = JSON.parse(localStorage.getItem('clipstage_pro_positions') || '{}');
+      state.savedIds = JSON.parse(localStorage.getItem('clipstage_v3_saved') || '[]');
+      state.likes = JSON.parse(localStorage.getItem('clipstage_v3_likes') || '{}');
+      state.comments = JSON.parse(localStorage.getItem('clipstage_v3_comments') || '{}');
+      state.positions = JSON.parse(localStorage.getItem('clipstage_v3_positions') || '{}');
     } catch {}
 
     function persistSettings() {
       try {
-        localStorage.setItem('clipstage_pro_settings', JSON.stringify({
+        localStorage.setItem('clipstage_v3_settings', JSON.stringify({
           theme: state.theme,
           customBg: state.customBg,
           autoplayNext: state.autoplayNext,
           resumePlayback: state.resumePlayback,
-          attachTimestamp: state.attachTimestamp,
         }));
       } catch {}
     }
@@ -554,6 +588,12 @@
       });
     }
 
+    function getYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : null;
+    }
+
     function esc(s) {
       return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
@@ -561,10 +601,14 @@
       if (!b) return '';
       return b < 1024 * 1024 ? `${(b / 1024).toFixed(1)} KB` : `${(b / (1024 * 1024)).toFixed(1)} MB`;
     }
-    function fmtTime(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return '0:00';
-      const t = Math.floor(sec), m = Math.floor(t / 60), s = t % 60;
-      return `${m}:${String(s).padStart(2, '0')}`;
+    function getAvgRating(id) {
+      const list = (state.comments[id] || []).filter((c) => c.rating > 0);
+      if (!list.length) return 0;
+      return list.reduce((sum, c) => sum + c.rating, 0) / list.length;
+    }
+    function renderStars(n) {
+      const full = Math.round(n);
+      return '★'.repeat(full) + '☆'.repeat(5 - full);
     }
 
     let toastTimer = null;
@@ -580,6 +624,16 @@
       }, 2400);
     }
 
+    function updateStarPickerUI() {
+      document.querySelectorAll('#starPicker [data-star]').forEach((btn) => {
+        const val = parseInt(btn.getAttribute('data-star'), 10);
+        btn.textContent = val <= state.selectedRating ? '★' : '☆';
+        btn.classList.toggle('text-amber-400', val <= state.selectedRating);
+        btn.classList.toggle('app-subtle', val > state.selectedRating);
+      });
+      document.getElementById('selectedStarLabel').textContent = `${state.selectedRating} / 5`;
+    }
+
     function applyTheme() {
       document.body.setAttribute('data-theme', state.theme);
       document.body.style.backgroundColor = state.customBg || '';
@@ -592,7 +646,6 @@
       });
       document.getElementById('settingAutoplay').checked = state.autoplayNext;
       document.getElementById('settingResume').checked = state.resumePlayback;
-      document.getElementById('settingTimestamp').checked = state.attachTimestamp;
       persistSettings();
       lucide.createIcons();
     }
@@ -625,6 +678,9 @@
     function cardHTML(v) {
       const isSaved = state.savedIds.includes(v.id);
       const likeCnt = state.likes[v.id] || 0;
+      const avg = getAvgRating(v.id);
+      const ytId = getYouTubeId(v.externalUrl);
+      const badgeText = ytId ? 'YouTube' : v.externalUrl ? 'Link' : 'Local';
       return `
         <article class="video-card app-surface rounded-2xl overflow-hidden flex flex-col">
           <div data-play="${v.id}" class="relative aspect-video cursor-pointer flex items-center justify-center" style="background:${v.gradient || 'linear-gradient(135deg,#6366f1,#a855f7)'}">
@@ -632,6 +688,7 @@
               <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
             </div>
             <span class="absolute top-2.5 left-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-black/50 text-white backdrop-blur">${esc(v.category)}</span>
+            <span class="absolute top-2.5 right-2.5 text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-black/50 text-white backdrop-blur">${badgeText}</span>
           </div>
           <div class="p-4 flex flex-col gap-2 flex-1">
             <div class="flex items-start justify-between gap-2">
@@ -642,7 +699,7 @@
             </div>
             <p class="text-xs app-muted line-clamp-2 flex-1">${esc(v.description || 'No description added.')}</p>
             <div class="flex items-center justify-between text-[11px] app-subtle pt-1">
-              <span>${fmtBytes(v.size)}</span>
+              <span class="text-amber-400 font-semibold">${avg > 0 ? `${renderStars(avg)} (${avg.toFixed(1)})` : 'No ratings yet'}</span>
               <span>${esc(v.dateLabel || '')}</span>
             </div>
             <div class="flex items-center gap-2 pt-1">
@@ -652,12 +709,10 @@
               <button type="button" data-like="${v.id}" class="px-2.5 h-8 rounded-xl app-surface-2 text-xs font-medium flex items-center gap-1">
                 <i data-lucide="heart" class="w-3.5 h-3.5"></i> ${likeCnt}
               </button>
-              <button type="button" data-download="${v.id}" class="w-8 h-8 rounded-xl app-surface-2 flex items-center justify-center" title="Download">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              </button>
+              ${!v.isShared ? `
               <button type="button" data-delete="${v.id}" class="w-8 h-8 rounded-xl app-surface-2 text-rose-500 flex items-center justify-center" title="Delete">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
+              </button>` : ''}
             </div>
           </div>
         </article>`;
@@ -670,19 +725,24 @@
       `).join('');
 
       const q = state.searchQuery.trim().toLowerCase();
-      const list = state.videos.filter((v) => {
+      let list = state.videos.filter((v) => {
         if (state.activeCategory !== 'All' && v.category !== state.activeCategory) return false;
         if (q && !(v.title.toLowerCase().includes(q) || (v.description || '').toLowerCase().includes(q) || v.category.toLowerCase().includes(q))) return false;
         return true;
       });
+
+      if (state.sortBy === 'liked') list.sort((a, b) => (state.likes[b.id] || 0) - (state.likes[a.id] || 0));
+      else if (state.sortBy === 'rated') list.sort((a, b) => getAvgRating(b.id) - getAvgRating(a.id));
+      else if (state.sortBy === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
+
       document.getElementById('homeVideoCount').textContent = `${list.length} video${list.length === 1 ? '' : 's'}`;
       const grid = document.getElementById('homeGrid');
       if (list.length === 0) {
         grid.innerHTML = `<div class="col-span-full app-surface rounded-3xl p-12 text-center">
           <i data-lucide="video" class="w-10 h-10 app-subtle mx-auto mb-3"></i>
           <p class="text-base font-semibold">No videos yet</p>
-          <p class="text-sm app-muted mt-1">Open Upload Studio to add your first video with a title, description, and category.</p>
-          <button type="button" data-nav="upload" class="mt-4 px-5 py-2.5 rounded-xl btn-gradient text-sm font-semibold">Upload Your First Video</button>
+          <p class="text-sm app-muted mt-1">Click Add Video to paste a YouTube link or upload a file from your device.</p>
+          <button type="button" data-nav="upload" class="mt-4 px-5 py-2.5 rounded-xl btn-gradient text-sm font-semibold">Add Your First Video</button>
         </div>`;
       } else {
         grid.innerHTML = list.map(cardHTML).join('');
@@ -728,6 +788,7 @@
     }
 
     const videoEl = document.getElementById('videoEl');
+    const youtubeEl = document.getElementById('youtubeEl');
 
     function playVideo(id) {
       const v = state.videos.find((x) => x.id === id);
@@ -737,14 +798,31 @@
       document.getElementById('watchEmpty').classList.add('hidden');
       document.getElementById('watchVideoWrap').classList.remove('hidden');
       document.getElementById('watchInfoCard').classList.remove('hidden');
-      videoEl.src = v.url;
-      videoEl.muted = false;
-      videoEl.volume = 1;
-      videoEl.load();
+
+      const ytId = getYouTubeId(v.externalUrl);
+      if (ytId) {
+        videoEl.pause();
+        videoEl.classList.add('hidden');
+        youtubeEl.classList.remove('hidden');
+        youtubeEl.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0`;
+        document.getElementById('watchTypeBadge').textContent = 'YouTube';
+        document.getElementById('watchDownloadBtn').classList.add('hidden');
+      } else {
+        youtubeEl.src = '';
+        youtubeEl.classList.add('hidden');
+        videoEl.classList.remove('hidden');
+        videoEl.src = v.url || v.externalUrl;
+        videoEl.muted = false;
+        videoEl.volume = 1;
+        videoEl.load();
+        videoEl.play().catch(() => {});
+        document.getElementById('watchTypeBadge').textContent = v.externalUrl ? 'Direct URL' : 'Local File';
+        document.getElementById('watchDownloadBtn').classList.remove('hidden');
+      }
+
       document.getElementById('watchTitle').textContent = v.title;
       document.getElementById('watchCategory').textContent = v.category;
-      document.getElementById('watchDate').textContent = v.dateLabel || '';
-      document.getElementById('watchMeta').textContent = `${fmtBytes(v.size)} · Sound enabled`;
+      document.getElementById('watchMeta').textContent = `${v.size ? fmtBytes(v.size) + ' · ' : ''}${v.dateLabel || ''}`;
       document.getElementById('watchDesc').textContent = v.description || 'No description added.';
       document.getElementById('watchLikeCount').textContent = state.likes[id] || 0;
       const isSaved = state.savedIds.includes(id);
@@ -752,12 +830,16 @@
       document.getElementById('watchSaveBtn').classList.toggle('badge-accent', isSaved);
       renderComments();
       renderUpNext();
-      videoEl.play().catch(() => {});
     }
 
     function renderComments() {
       const list = state.comments[state.activeId] || [];
       document.getElementById('commentCount').textContent = list.length;
+      const avg = getAvgRating(state.activeId);
+      const avgText = avg > 0 ? `${renderStars(avg)} ${avg.toFixed(1)} / 5` : '';
+      document.getElementById('commentAvgLabel').textContent = avgText;
+      document.getElementById('watchAvgRating').textContent = avgText;
+
       const box = document.getElementById('commentsList');
       const empty = document.getElementById('commentsEmpty');
       if (list.length === 0) {
@@ -767,16 +849,17 @@
       } else {
         empty.classList.add('hidden');
         box.innerHTML = list.map((c) => `
-          <div class="app-surface-2 rounded-xl px-3.5 py-2.5 flex items-start gap-2.5">
+          <div class="app-surface-2 rounded-xl px-3.5 py-2.5 flex items-start gap-2.5 group">
             <div class="w-7 h-7 rounded-full btn-gradient flex items-center justify-center text-[11px] font-bold text-white shrink-0">${esc((c.author || 'U')[0].toUpperCase())}</div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-semibold">${esc(c.author)}</span>
-                ${c.ts !== null && c.ts !== undefined ? `<button type="button" data-seek="${c.ts}" class="text-[11px] font-mono px-1.5 py-0.5 rounded badge-accent">${fmtTime(c.ts)}</button>` : ''}
+                ${c.rating ? `<span class="text-[11px] text-amber-400">${renderStars(c.rating)}</span>` : ''}
                 <span class="text-[10px] app-subtle ml-auto">${esc(c.time)}</span>
               </div>
               <p class="text-sm mt-0.5 break-words">${esc(c.text)}</p>
             </div>
+            <button type="button" data-del-cmt="${c.id}" class="opacity-0 group-hover:opacity-100 text-rose-500 text-xs transition" title="Delete comment">✕</button>
           </div>`).join('');
       }
       updateStats();
@@ -801,7 +884,7 @@
         const id = save.getAttribute('data-save');
         const idx = state.savedIds.indexOf(id);
         if (idx === -1) state.savedIds.push(id); else state.savedIds.splice(idx, 1);
-        try { localStorage.setItem('clipstage_pro_saved', JSON.stringify(state.savedIds)); } catch {}
+        try { localStorage.setItem('clipstage_v3_saved', JSON.stringify(state.savedIds)); } catch {}
         showToast(idx === -1 ? 'Saved to Favorites' : 'Removed from Saved');
         if (state.activeView === 'home') renderHome();
         if (state.activeView === 'saved') renderSaved();
@@ -813,18 +896,9 @@
         e.stopPropagation();
         const id = like.getAttribute('data-like');
         state.likes[id] = (state.likes[id] || 0) + 1;
-        try { localStorage.setItem('clipstage_pro_likes', JSON.stringify(state.likes)); } catch {}
+        try { localStorage.setItem('clipstage_v3_likes', JSON.stringify(state.likes)); } catch {}
         if (state.activeView === 'home') renderHome();
         if (state.activeView === 'saved') renderSaved();
-        return;
-      }
-
-      const dl = e.target.closest('[data-download]');
-      if (dl) {
-        e.stopPropagation();
-        const v = state.videos.find((x) => x.id === dl.getAttribute('data-download'));
-        if (!v) return;
-        const a = document.createElement('a'); a.href = v.url; a.download = `${v.title}.mp4`; a.click();
         return;
       }
 
@@ -833,19 +907,36 @@
         e.stopPropagation();
         const id = del.getAttribute('data-delete');
         const v = state.videos.find((x) => x.id === id);
-        if (v && !v.isShared) URL.revokeObjectURL(v.url);
+        if (v && v.url && v.blob) URL.revokeObjectURL(v.url);
         state.videos = state.videos.filter((x) => x.id !== id);
         state.savedIds = state.savedIds.filter((s) => s !== id);
         dbDelete(id);
-        try { localStorage.setItem('clipstage_pro_saved', JSON.stringify(state.savedIds)); } catch {}
+        try { localStorage.setItem('clipstage_v3_saved', JSON.stringify(state.savedIds)); } catch {}
         if (state.activeView === 'home') renderHome();
         if (state.activeView === 'saved') renderSaved();
         showToast('Video deleted');
         return;
       }
 
-      const seek = e.target.closest('[data-seek]');
-      if (seek) { videoEl.currentTime = parseFloat(seek.getAttribute('data-seek')); videoEl.play().catch(() => {}); }
+      const delCmt = e.target.closest('[data-del-cmt]');
+      if (delCmt && state.activeId) {
+        const cid = delCmt.getAttribute('data-del-cmt');
+        state.comments[state.activeId] = (state.comments[state.activeId] || []).filter((c) => c.id !== cid);
+        try { localStorage.setItem('clipstage_v3_comments', JSON.stringify(state.comments)); } catch {}
+        return renderComments();
+      }
+    });
+
+    document.getElementById('starPicker').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-star]');
+      if (!b) return;
+      state.selectedRating = parseInt(b.getAttribute('data-star'), 10);
+      updateStarPickerUI();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderHome();
     });
 
     document.getElementById('brandBtn').addEventListener('click', () => switchView('home'));
@@ -856,6 +947,7 @@
       state.searchQuery = e.target.value;
       if (state.activeView !== 'home') switchView('home'); else renderHome();
     });
+
     document.getElementById('quickThemeBtn').addEventListener('click', () => {
       const order = ['dark', 'light', 'sun'];
       state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
@@ -872,47 +964,36 @@
     document.getElementById('resetBgBtn').addEventListener('click', () => { state.customBg = ''; applyTheme(); });
     document.getElementById('settingAutoplay').addEventListener('change', (e) => { state.autoplayNext = e.target.checked; persistSettings(); });
     document.getElementById('settingResume').addEventListener('change', (e) => { state.resumePlayback = e.target.checked; persistSettings(); });
-    document.getElementById('settingTimestamp').addEventListener('change', (e) => { state.attachTimestamp = e.target.checked; persistSettings(); });
 
     document.getElementById('watchLikeBtn').addEventListener('click', () => {
       if (!state.activeId) return;
       state.likes[state.activeId] = (state.likes[state.activeId] || 0) + 1;
       document.getElementById('watchLikeCount').textContent = state.likes[state.activeId];
-      try { localStorage.setItem('clipstage_pro_likes', JSON.stringify(state.likes)); } catch {}
+      try { localStorage.setItem('clipstage_v3_likes', JSON.stringify(state.likes)); } catch {}
       updateStats();
     });
     document.getElementById('watchSaveBtn').addEventListener('click', () => {
       if (!state.activeId) return;
       const idx = state.savedIds.indexOf(state.activeId);
       if (idx === -1) state.savedIds.push(state.activeId); else state.savedIds.splice(idx, 1);
-      try { localStorage.setItem('clipstage_pro_saved', JSON.stringify(state.savedIds)); } catch {}
+      try { localStorage.setItem('clipstage_v3_saved', JSON.stringify(state.savedIds)); } catch {}
       const isSaved = state.savedIds.includes(state.activeId);
       document.getElementById('watchSaveLabel').textContent = isSaved ? 'Saved' : 'Save';
       document.getElementById('watchSaveBtn').classList.toggle('badge-accent', isSaved);
       updateStats();
     });
+    document.getElementById('watchShareBtn').addEventListener('click', () => {
+      const shareText = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).then(() => showToast('Link copied!')).catch(() => showToast('Copy the URL from your browser bar.'));
+      } else {
+        showToast('Copy the URL from your browser bar.');
+      }
+    });
     document.getElementById('watchDownloadBtn').addEventListener('click', () => {
       const v = state.videos.find((x) => x.id === state.activeId);
       if (!v) return;
-      const a = document.createElement('a'); a.href = v.url; a.download = `${v.title}.mp4`; a.click();
-    });
-
-    videoEl.addEventListener('loadedmetadata', () => {
-      const pos = state.positions[state.activeId];
-      if (state.resumePlayback && pos && pos > 2 && pos < videoEl.duration - 2) videoEl.currentTime = pos;
-    });
-    let lastSave = 0;
-    videoEl.addEventListener('timeupdate', () => {
-      if (state.activeId && Date.now() - lastSave > 2000) {
-        lastSave = Date.now();
-        state.positions[state.activeId] = videoEl.currentTime;
-        try { localStorage.setItem('clipstage_pro_positions', JSON.stringify(state.positions)); } catch {}
-      }
-    });
-    videoEl.addEventListener('ended', () => {
-      if (!state.autoplayNext) return;
-      const i = state.videos.findIndex((v) => v.id === state.activeId);
-      if (i !== -1 && i < state.videos.length - 1) playVideo(state.videos[i + 1].id);
+      const a = document.createElement('a'); a.href = v.url || v.externalUrl; a.download = `${v.title}.mp4`; a.click();
     });
 
     document.getElementById('commentForm').addEventListener('submit', (e) => {
@@ -923,14 +1004,16 @@
       const author = document.getElementById('commentAuthorInput').value.trim() || 'You';
       if (!state.comments[state.activeId]) state.comments[state.activeId] = [];
       state.comments[state.activeId].push({
+        id: 'c_' + Date.now(),
         author,
         text,
-        ts: state.attachTimestamp ? videoEl.currentTime : null,
+        rating: state.selectedRating,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       });
-      try { localStorage.setItem('clipstage_pro_comments', JSON.stringify(state.comments)); } catch {}
+      try { localStorage.setItem('clipstage_v3_comments', JSON.stringify(state.comments)); } catch {}
       document.getElementById('commentTextInput').value = '';
       renderComments();
+      showToast('Review & rating posted!');
     });
 
     const studioFileInput = document.getElementById('studioFileInput');
@@ -953,37 +1036,38 @@
     });
     document.getElementById('uploadForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      if (!state.stagedFile) return showToast('Please select a video file.');
-      const f = state.stagedFile;
+      const extUrl = document.getElementById('uploadUrlInput').value.trim();
+      if (!extUrl && !state.stagedFile) return showToast('Please paste a video URL or choose a file.');
       const rec = {
         id: 'vid_' + Date.now(),
-        title: document.getElementById('uploadTitleInput').value.trim() || f.name,
+        title: document.getElementById('uploadTitleInput').value.trim() || (state.stagedFile ? state.stagedFile.name : 'Untitled Video'),
         category: document.getElementById('uploadCategorySelect').value,
         description: document.getElementById('uploadDescInput').value.trim(),
         gradient: state.stagedGrad,
-        size: f.size,
+        externalUrl: extUrl || '',
+        size: state.stagedFile ? state.stagedFile.size : 0,
         dateLabel: new Date().toLocaleDateString(),
-        blob: f,
+        blob: extUrl ? null : state.stagedFile,
       };
       dbSave(rec);
-      state.videos.unshift({ ...rec, url: URL.createObjectURL(f) });
+      state.videos.unshift({ ...rec, url: rec.blob ? URL.createObjectURL(rec.blob) : rec.externalUrl });
       state.stagedFile = null;
-      document.getElementById('selectedFileLabel').textContent = 'Click to choose a video or drag & drop here';
+      document.getElementById('selectedFileLabel').textContent = 'Click to choose a video file from your device';
       e.target.reset();
-      showToast('Video saved and published!');
+      showToast('Video added successfully!');
       playVideo(rec.id);
     });
 
     (async () => {
       applyTheme();
+      updateStarPickerUI();
       state.db = await openDB();
       const stored = await dbGetAll();
       for (const r of stored) {
         if (r.blob) state.videos.push({ ...r, url: URL.createObjectURL(r.blob) });
+        else if (r.externalUrl) state.videos.push({ ...r, url: r.externalUrl });
       }
-      for (const sv of SHARED_VIDEOS) {
-        state.videos.push(sv);
-      }
+      for (const sv of SHARED_VIDEOS) state.videos.push(sv);
       renderHome();
     })();
   </script>
