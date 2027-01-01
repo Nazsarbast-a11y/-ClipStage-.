@@ -489,7 +489,8 @@
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-extrabold" data-i18n="settings">Settings</h2>
         <button type="button" onclick="closeModal('settingsModal')" class="p-1.5 rounded-xl surface-2 cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
+button" onclick="setLanguage('ku')" id="lang-ku" class="py-2 rounded-xl surface-2 text-sm font-semibold cursor-pointer">کوردی</button>
+          <button type="          <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
@@ -498,7 +499,6 @@
         <label class="block text-xs font-semibold muted mb-2" data-i18n="language">Language</label>
         <div class="grid grid-cols-3 gap-2">
           <button type="button" onclick="setLanguage('en')" id="lang-en" class="py-2 rounded-xl surface-2 text-sm font-semibold cursor-pointer">English</button>
-          <button type="button" onclick="setLanguage('ku')" id="lang-ku" class="py-2 rounded-xl surface-2 text-sm font-semibold cursor-pointer">کوردی</button>
           <button type="button" onclick="setLanguage('ar')" id="lang-ar" class="py-2 rounded-xl surface-2 text-sm font-semibold cursor-pointer">العربية</button>
         </div>
       </div>
@@ -539,8 +539,8 @@
     // =========================================================================
     // SUPABASE CONFIGURATION — Paste your project URL & anon public key below
     // =========================================================================
-    const SUPABASE_URL = '';
-    const SUPABASE_ANON_KEY = '';
+    const SUPABASE_URL = 'https://gpqrmqmptdncpmfkckwy.supabase.co/';
+    const SUPABASE_ANON_KEY = 'sb_publishable_csqmJlSieeGevj2E97-X9Q_8BaxwuiJ';
     // =========================================================================
 
     const CATEGORIES = [
