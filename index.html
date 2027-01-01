@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClipStage — Created by Naz Sarbast</title>
+  <title>ClipStage</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,560 +11,1545 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-app: #080a0f; --bg-header: rgba(11,14,21,.92); --bg-sidebar: #0c0f17;
-      --bg-surface: #121722; --bg-surface-2: #192030; --border-color: rgba(148,163,184,.14);
-      --text-main: #f8fafc; --text-muted: #94a3b8; --text-subtle: #64748b;
-      --accent: #6366f1; --accent-2: #a855f7; --accent-hover: #4f46e5;
-      --accent-soft: rgba(99,102,241,.16); --accent-text: #a5b4fc; --input-bg: #0c1018;
+      --bg: #0b0d14;
+      --surface: #131722;
+      --surface-2: #1c2233;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+      --accent-soft: rgba(124, 58, 237, 0.18);
     }
-    body[data-theme="light"] {
-      --bg-app: #f3f5fa; --bg-header: rgba(255,255,255,.92); --bg-sidebar: #fff;
-      --bg-surface: #fff; --bg-surface-2: #f1f5f9; --border-color: rgba(15,23,42,.1);
-      --text-main: #0f172a; --text-muted: #475569; --text-subtle: #64748b;
-      --accent: #4f46e5; --accent-2: #9333ea; --accent-hover: #4338ca;
-      --accent-soft: rgba(79,70,229,.1); --accent-text: #4338ca; --input-bg: #f8fafc;
+    html[data-theme="light"] {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef1f7;
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
     }
-    body[data-theme="sun"] {
-      --bg-app: #fff8e8; --bg-header: rgba(255,248,228,.94); --bg-sidebar: #fffbf0;
-      --bg-surface: #fffdf6; --bg-surface-2: #fef1cf; --border-color: rgba(180,120,20,.2);
-      --text-main: #3b2609; --text-muted: #78531b; --text-subtle: #9c7232;
-      --accent: #d97706; --accent-2: #ea580c; --accent-hover: #b45309;
-      --accent-soft: rgba(217,119,6,.14); --accent-text: #b45309; --input-bg: #fff9ec;
+    html[data-theme="sun"] {
+      --bg: #fff8e7;
+      --surface: #fffdf5;
+      --surface-2: #fcefd2;
+      --border: rgba(146, 64, 14, 0.18);
+      --text: #451a03;
+      --muted: #92400e;
     }
-    body { font-family: 'Inter', sans-serif; background: var(--bg-app); color: var(--text-main); }
-    .app-header { background: var(--bg-header); border-bottom: 1px solid var(--border-color); }
-    .app-sidebar { background: var(--bg-sidebar); border-right: 1px solid var(--border-color); }
-    .app-surface { background: var(--bg-surface); border: 1px solid var(--border-color); }
-    .app-surface-2 { background: var(--bg-surface-2); border: 1px solid var(--border-color); }
-    .app-input { background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-main); }
-    .app-input:focus { outline: none; border-color: var(--accent); }
-    .app-muted { color: var(--text-muted); } .app-subtle { color: var(--text-subtle); }
-    .app-border-b { border-bottom: 1px solid var(--border-color); }
-    .app-border-t { border-top: 1px solid var(--border-color); }
-    .btn-gradient { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .badge-accent { background: var(--accent-soft); color: var(--accent-text); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); }
-    .nav-btn.active { background: var(--accent-soft); color: var(--accent-text); }
-    .video-card { transition: transform .2s ease, box-shadow .2s ease; }
-    .video-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.24); }
-    .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
-    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(148,163,184,.3); border-radius: 9999px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.2s, color 0.2s;
+    }
+    .surface { background: var(--surface); border: 1px solid var(--border); }
+    .surface-2 { background: var(--surface-2); border: 1px solid var(--border); }
+    .muted { color: var(--muted); }
+    .accent-bg { background: var(--accent); color: #fff; }
+    .accent-bg:hover { background: var(--accent-hover); }
+    .accent-text { color: var(--accent); }
+    .accent-soft { background: var(--accent-soft); color: var(--accent); }
+    .accent-ring { border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--accent-soft); }
+    .menu-popover {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 6px;
+      min-width: 170px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      z-index: 60;
+      overflow: hidden;
+    }
+    html[dir="rtl"] .menu-popover {
+      right: auto;
+      left: 0;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col" data-theme="dark">
-  <header class="app-header backdrop-blur-md sticky top-0 z-30 h-16">
-    <div class="h-full px-4 sm:px-6 flex items-center justify-between gap-3">
-      <button id="brandBtn" type="button" class="flex items-center gap-2.5 shrink-0 text-left">
-        <div class="w-9 h-9 rounded-xl btn-gradient flex items-center justify-center shadow-md"><i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i></div>
-        <div class="hidden sm:block">
-          <p class="text-sm font-extrabold leading-none">ClipStage</p>
-          <p class="text-[10px] app-muted mt-0.5 leading-none" data-i18n="tagline">Video &amp; YouTube Studio</p>
+<body>
+  <!-- Header -->
+  <header class="sticky top-0 z-40 surface border-x-0 border-t-0 backdrop-blur-md bg-opacity-95">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" onclick="navigate('home')" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
+        <div class="w-9 h-9 rounded-xl accent-bg flex items-center justify-center shadow-lg">
+          <i data-lucide="play" class="w-5 h-5 fill-current"></i>
         </div>
+        <span class="text-xl font-extrabold tracking-tight">ClipStage</span>
       </button>
-      <div class="flex-1 max-w-md relative">
-        <i data-lucide="search" class="w-4 h-4 app-subtle absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input id="globalSearchInput" type="text" placeholder="Search videos, creators, categories..." class="app-input w-full rounded-full pl-10 pr-4 py-2 text-xs sm:text-sm" />
+
+      <!-- Search -->
+      <div class="flex-1 max-w-md hidden sm:block">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 muted absolute top-1/2 -translate-y-1/2 left-3 pointer-events-none"></i>
+          <input id="searchInput" type="text" oninput="handleSearch(this.value)"
+            class="w-full surface-2 rounded-full pl-9 pr-4 py-2 text-sm outline-none focus:ring-2"
+            style="--tw-ring-color: var(--accent);" placeholder="Search videos, creators..." />
+        </div>
       </div>
+
+      <!-- Actions -->
       <div class="flex items-center gap-2 shrink-0">
-        <button id="quickThemeBtn" type="button" class="w-9 h-9 rounded-xl app-surface-2 flex items-center justify-center"><i data-lucide="moon" class="w-4 h-4"></i></button>
-        <button id="profileBtn" type="button" class="inline-flex items-center gap-2 px-2.5 h-9 rounded-xl app-surface-2 text-xs font-semibold">
-          <span id="headerAvatar" class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-bold text-white overflow-hidden" style="background:linear-gradient(135deg,#6366f1,#a855f7)">G</span>
-          <span id="headerProfileName" class="hidden sm:inline max-w-[90px] truncate">Guest</span>
+        <button type="button" onclick="navigate('saved')" id="navSavedBtn"
+          class="px-3 py-2 rounded-xl surface-2 hover:opacity-90 flex items-center gap-1.5 text-sm font-medium cursor-pointer"
+          title="Saved Videos">
+          <i data-lucide="bookmark" class="w-4 h-4"></i>
+          <span class="hidden md:inline" data-i18n="savedVideos">Saved</span>
         </button>
-        <button id="headerUploadBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-xl btn-gradient text-xs sm:text-sm font-semibold">
-          <i data-lucide="plus" class="w-4 h-4"></i><span class="hidden md:inline" data-i18n="addVideo">Add Video</span>
+
+        <button type="button" onclick="openUploadModal()"
+          class="px-3.5 py-2 rounded-xl accent-bg flex items-center gap-1.5 text-sm font-semibold shadow cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span class="hidden sm:inline" data-i18n="upload">Upload</span>
         </button>
+
+        <button type="button" onclick="openSettingsModal()"
+          class="p-2 rounded-xl surface-2 hover:opacity-90 cursor-pointer" title="Settings">
+          <i data-lucide="settings" class="w-5 h-5"></i>
+        </button>
+
+        <button type="button" onclick="openProfileModal()"
+          class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full surface-2 hover:opacity-90 cursor-pointer"
+          title="Profile">
+          <span id="headerAvatar" class="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center text-sm font-bold accent-bg"></span>
+          <span id="headerName" class="text-sm font-semibold hidden md:inline max-w-[100px] truncate"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="px-4 pb-3 sm:hidden">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 muted absolute top-1/2 -translate-y-1/2 left-3 pointer-events-none"></i>
+        <input id="searchInputMobile" type="text" oninput="handleSearch(this.value)"
+          class="w-full surface-2 rounded-full pl-9 pr-4 py-2 text-sm outline-none" placeholder="Search videos, creators..." />
       </div>
     </div>
   </header>
 
-  <div class="flex-1 flex flex-col lg:flex-row min-h-0">
-    <aside class="app-sidebar lg:w-60 shrink-0 px-3 py-3 lg:py-5 flex lg:flex-col gap-1.5 overflow-x-auto thin-scroll">
-      <button type="button" data-nav="home" class="nav-btn active flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap"><i data-lucide="compass" class="w-4 h-4"></i><span data-i18n="navHome">Home</span></button>
-      <button type="button" data-nav="watch" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap"><i data-lucide="tv" class="w-4 h-4"></i><span data-i18n="navWatch">Watch Player</span></button>
-      <button type="button" data-nav="categories" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap"><i data-lucide="layout-grid" class="w-4 h-4"></i><span data-i18n="navCategories">Categories</span></button>
-      <button type="button" data-nav="saved" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap"><i data-lucide="bookmark" class="w-4 h-4"></i><span data-i18n="navSaved">Saved</span><span id="navSavedCount" class="ml-auto text-[11px] px-2 py-0.5 rounded-full app-surface-2">0</span></button>
-      <button type="button" data-nav="upload" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap"><i data-lucide="cloud-upload" class="w-4 h-4"></i><span data-i18n="navUpload">Add / Upload</span></button>
-      <button type="button" data-nav="settings" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap"><i data-lucide="settings" class="w-4 h-4"></i><span data-i18n="navSettings">Settings</span></button>
-    </aside>
-
-    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
-      <section id="view-home" class="flex flex-col gap-6">
-        <div class="rounded-3xl p-6 sm:p-8 shadow-xl text-white" style="background:linear-gradient(125deg,#1e1b4b,#4338ca,#7c3aed)">
-          <h1 class="text-2xl sm:text-3xl font-extrabold" data-i18n="heroTitle">Watch, rate 1–10, like &amp; share videos together.</h1>
-          <p class="text-sm text-indigo-100/90 mt-2" data-i18n="heroDesc">Upload video files or paste YouTube links so everyone across all devices can watch.</p>
-          <div class="flex flex-wrap gap-3 mt-5">
-            <button id="heroUploadBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white text-indigo-900 font-semibold text-sm">+ <span data-i18n="addVideo">Add Video</span></button>
-            <button id="heroProfileBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 text-white font-semibold text-sm" data-i18n="editProfile">Customize Profile</button>
-          </div>
+  <!-- Main -->
+  <main class="max-w-7xl mx-auto px-4 py-6 pb-20">
+    <!-- Cloud Setup Notice (only shown if SUPABASE_URL is still empty) -->
+    <div id="cloudNotice" class="hidden mb-5 p-4 rounded-2xl surface border-amber-500/40 bg-amber-500/10 text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-start gap-2.5">
+        <i data-lucide="cloud-off" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+        <div>
+          <p class="font-semibold text-amber-300" data-i18n="localOnlyTitle">Running in Local Preview mode</p>
+          <p class="muted text-xs mt-0.5" data-i18n="localOnlyDesc">Add your Supabase URL and Anon Key in index.html to share videos, likes, comments, ratings, and saves across all devices.</p>
         </div>
+      </div>
+    </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-          <div class="app-surface rounded-2xl p-4"><p class="text-[11px] app-muted" data-i18n="statTotal">All Videos</p><p id="statTotalVideos" class="text-2xl font-bold mt-1">0</p></div>
-          <div id="statPopularCard" class="app-surface rounded-2xl p-4 cursor-pointer"><p class="text-[11px] app-muted" data-i18n="statPopular">Most Popular Video</p><p id="statPopularTitle" class="text-sm font-bold truncate mt-1">—</p><p id="statPopularMeta" class="text-[11px] app-subtle">0 views</p></div>
-          <div id="statMostLikedCard" class="app-surface rounded-2xl p-4 cursor-pointer"><p class="text-[11px] app-muted" data-i18n="statMostLiked">Most Liked Video</p><p id="statMostLikedTitle" class="text-sm font-bold truncate mt-1">—</p><p id="statMostLikedMeta" class="text-[11px] app-subtle">0 likes</p></div>
-          <div id="statMostSavedCard" class="app-surface rounded-2xl p-4 cursor-pointer"><p class="text-[11px] app-muted" data-i18n="statMostSaved">Most Saved Video</p><p id="statMostSavedTitle" class="text-sm font-bold truncate mt-1">—</p><p id="statMostSavedMeta" class="text-[11px] app-subtle">0 saves</p></div>
-        </div>
-
-        <div class="flex items-center justify-between gap-3 flex-wrap">
-          <div id="homeCategoryChips" class="flex items-center gap-2 overflow-x-auto thin-scroll pb-1"></div>
-          <div class="flex items-center gap-2">
-            <select id="sortSelect" class="app-input rounded-xl px-3 py-1.5 text-xs font-medium">
-              <option value="newest">Newest</option><option value="views">Most Popular</option><option value="liked">Most Liked</option><option value="saved">Most Saved</option><option value="rated">Highest Rated</option><option value="title">Title (A–Z)</option>
-            </select>
-            <span id="homeVideoCount" class="text-xs app-muted">0 videos</span>
+    <!-- Home View -->
+    <section id="homeView">
+      <!-- 4 Clickable Dashboard Sections -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <button type="button" onclick="setDashboardFilter('all')" id="dash-all"
+          class="text-left p-4 rounded-2xl surface hover:opacity-95 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="p-2 rounded-xl accent-soft"><i data-lucide="video" class="w-4 h-4"></i></span>
+            <span id="statAllCount" class="text-2xl font-extrabold">0</span>
           </div>
-        </div>
-        <div id="homeGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
-      </section>
+          <p class="font-bold text-sm" data-i18n="allVideos">All Videos</p>
+          <p class="text-xs muted truncate" data-i18n="allVideosSub">Browse everything</p>
+        </button>
 
-      <section id="view-watch" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-6">
-        <div class="xl:col-span-8 flex flex-col gap-4">
-          <div class="app-surface rounded-3xl overflow-hidden shadow-xl">
-            <div id="watchEmpty" class="aspect-video flex flex-col items-center justify-center p-8 text-center">
-              <p class="text-base font-semibold">No video selected</p>
-              <button type="button" data-nav="upload" class="mt-4 px-4 py-2 rounded-xl btn-gradient text-sm font-semibold">Add a Video</button>
-            </div>
-            <div id="watchVideoWrap" class="hidden bg-black aspect-video">
-              <video id="videoEl" class="w-full h-full object-contain" playsinline controls></video>
-              <iframe id="youtubeEl" class="hidden w-full h-full" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
-            </div>
+        <button type="button" onclick="setDashboardFilter('popular')" id="dash-popular"
+          class="text-left p-4 rounded-2xl surface hover:opacity-95 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="p-2 rounded-xl bg-sky-500/15 text-sky-400"><i data-lucide="flame" class="w-4 h-4"></i></span>
+            <span id="statPopularCount" class="text-lg font-extrabold">0</span>
           </div>
+          <p class="font-bold text-sm" data-i18n="mostPopular">Most Popular Video</p>
+          <p id="statPopularTitle" class="text-xs muted truncate">—</p>
+        </button>
 
-          <div id="watchInfoCard" class="hidden app-surface rounded-2xl p-5 flex flex-col gap-3">
-            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <button type="button" onclick="setDashboardFilter('liked')" id="dash-liked"
+          class="text-left p-4 rounded-2xl surface hover:opacity-95 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="p-2 rounded-xl bg-rose-500/15 text-rose-400"><i data-lucide="heart" class="w-4 h-4"></i></span>
+            <span id="statLikedCount" class="text-lg font-extrabold">0</span>
+          </div>
+          <p class="font-bold text-sm" data-i18n="mostLiked">Most Liked Video</p>
+          <p id="statLikedTitle" class="text-xs muted truncate">—</p>
+        </button>
+
+        <button type="button" onclick="setDashboardFilter('saved')" id="dash-saved"
+          class="text-left p-4 rounded-2xl surface hover:opacity-95 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-2">
+            <span class="p-2 rounded-xl bg-emerald-500/15 text-emerald-400"><i data-lucide="bookmark" class="w-4 h-4"></i></span>
+            <span id="statSavedCount" class="text-lg font-extrabold">0</span>
+          </div>
+          <p class="font-bold text-sm" data-i18n="mostSaved">Most Saved Video</p>
+          <p id="statSavedTitle" class="text-xs muted truncate">—</p>
+        </button>
+      </div>
+
+      <!-- Categories & Sort -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+        <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <select id="sortSelect" onchange="handleSort(this.value)"
+          class="surface-2 rounded-xl px-3 py-2 text-sm outline-none shrink-0 cursor-pointer">
+          <option value="newest" data-i18n="sortNewest">Newest</option>
+          <option value="views" data-i18n="sortViews">Most Viewed</option>
+          <option value="likes" data-i18n="sortLikes">Most Liked</option>
+          <option value="saves" data-i18n="sortSaves">Most Saved</option>
+          <option value="rating" data-i18n="sortRating">Highest Rated</option>
+        </select>
+      </div>
+
+      <!-- Section Label -->
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="sectionHeading" class="text-lg font-bold">All Videos</h2>
+        <button type="button" onclick="refreshAll()" class="text-xs muted hover:underline flex items-center gap-1 cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span data-i18n="refresh">Refresh</span>
+        </button>
+      </div>
+
+      <!-- Video Grid -->
+      <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="emptyState" class="hidden text-center py-20 surface rounded-3xl">
+        <div class="w-16 h-16 rounded-2xl surface-2 mx-auto flex items-center justify-center mb-4">
+          <i data-lucide="film" class="w-8 h-8 muted"></i>
+        </div>
+        <h3 class="text-lg font-bold mb-1" data-i18n="noVideos">No videos yet</h3>
+        <p class="muted text-sm mb-4" data-i18n="noVideosSub">Be the first to upload a video or share a YouTube link!</p>
+        <button type="button" onclick="openUploadModal()" class="px-5 py-2.5 rounded-xl accent-bg text-sm font-semibold cursor-pointer" data-i18n="uploadFirst">
+          Upload Video
+        </button>
+      </div>
+    </section>
+
+    <!-- Watch View -->
+    <section id="watchView" class="hidden">
+      <button type="button" onclick="navigate('home')" class="mb-4 px-3.5 py-2 rounded-xl surface-2 inline-flex items-center gap-2 text-sm font-medium cursor-pointer">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span data-i18n="backHome">Back to Home</span>
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-4">
+          <!-- Player -->
+          <div id="playerContainer" class="aspect-video w-full bg-black rounded-2xl overflow-hidden shadow-2xl"></div>
+
+          <!-- Video Meta -->
+          <div class="surface rounded-2xl p-5 space-y-4">
+            <div class="flex items-start justify-between gap-3">
               <div>
-                <div class="flex items-center gap-2 flex-wrap mb-1">
-                  <span id="watchCategory" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full badge-accent"></span>
-                  <span id="watchAvgRating" class="text-[11px] font-semibold text-amber-400"></span>
+                <h1 id="watchTitle" class="text-xl font-extrabold leading-snug"></h1>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs muted mt-1.5">
+                  <span id="watchViews">0 views</span>
+                  <span>•</span>
+                  <span id="watchCategory"></span>
+                  <span>•</span>
+                  <span id="watchDate"></span>
                 </div>
-                <h2 id="watchTitle" class="text-xl font-bold">—</h2>
-                <p id="watchMeta" class="text-xs app-muted mt-1">—</p>
-                <p id="watchCreatorBio" class="text-[11px] app-subtle"></p>
               </div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <button id="watchLikeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl app-surface-2 text-xs font-semibold">❤️ <span id="watchLikeCount">0</span></button>
-                <button id="watchSaveBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl app-surface-2 text-xs font-semibold"><span id="watchSaveLabel">Save</span></button>
-                <button id="watchDeleteBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-semibold">Delete</button>
+              <!-- Watch 3-dot Menu -->
+              <div class="relative shrink-0" id="watchMenuWrapper">
+                <button type="button" onclick="toggleWatchMenu(event)" class="p-2 rounded-xl surface-2 hover:opacity-80 cursor-pointer" title="More options">
+                  <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                </button>
+                <div id="watchMenuPopover" class="menu-popover hidden"></div>
               </div>
             </div>
-            <p id="watchDesc" class="text-sm app-muted"></p>
+
+            <!-- Creator + Action Buttons -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t" style="border-color: var(--border);">
+              <div class="flex items-center gap-3">
+                <div id="watchCreatorAvatar" class="w-11 h-11 rounded-full overflow-hidden flex items-center justify-center font-bold accent-bg shrink-0"></div>
+                <div>
+                  <p id="watchCreatorName" class="font-bold text-sm"></p>
+                  <p id="watchCreatorBio" class="text-xs muted"></p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" id="watchLikeBtn" onclick="toggleLike(currentVideoId)"
+                  class="px-4 py-2 rounded-xl surface-2 flex items-center gap-2 text-sm font-semibold cursor-pointer transition">
+                  <i data-lucide="heart" class="w-4 h-4"></i>
+                  <span id="watchLikeCount">0</span>
+                </button>
+
+                <button type="button" id="watchSaveBtn" onclick="toggleSave(currentVideoId)"
+                  class="px-4 py-2 rounded-xl surface-2 flex items-center gap-2 text-sm font-semibold cursor-pointer transition">
+                  <i data-lucide="bookmark" class="w-4 h-4"></i>
+                  <span id="watchSaveText">Save</span>
+                  <span id="watchSaveCount" class="text-xs opacity-75">0</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Description -->
+            <p id="watchDescription" class="text-sm leading-relaxed whitespace-pre-line muted"></p>
+
+            <!-- 1 to 10 Rating -->
+            <div class="pt-4 border-t" style="border-color: var(--border);">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-bold flex items-center gap-1.5">
+                  <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                  <span data-i18n="rateVideo">Rate this video (1–10)</span>
+                </span>
+                <span id="watchRatingAvg" class="text-xs font-semibold muted">No ratings yet</span>
+              </div>
+              <div id="ratingButtons" class="flex flex-wrap gap-1.5"></div>
+            </div>
           </div>
 
-          <div class="app-surface rounded-2xl overflow-hidden flex flex-col">
-            <div class="px-5 py-3.5 app-border-b flex items-center justify-between">
-              <h3 class="text-sm font-semibold">Comments &amp; Ratings (<span id="commentCount">0</span>)</h3>
-              <span id="commentAvgLabel" class="text-xs font-semibold text-amber-400"></span>
-            </div>
-            <div id="commentsList" class="p-4 flex flex-col gap-3 max-h-96 overflow-y-auto thin-scroll"><p id="commentsEmpty" class="text-xs app-subtle text-center py-6">No comments yet.</p></div>
-            <form id="commentForm" class="p-4 app-border-t flex flex-col gap-3">
-              <div class="flex items-center justify-between"><span class="text-xs app-muted">Rating (1–10):</span><span id="selectedRatingLabel" class="text-xs font-bold text-amber-400">10 / 10</span></div>
-              <div id="ratingPicker" class="flex items-center gap-1.5 flex-wrap"></div>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="commentAuthorInput" type="text" placeholder="Your name" maxlength="28" class="app-input rounded-xl px-3 py-2 text-xs sm:w-40" />
-                <input id="commentTextInput" type="text" placeholder="Write a comment..." maxlength="500" class="app-input rounded-xl px-3.5 py-2 text-sm flex-1" />
-                <button type="submit" class="px-4 py-2 rounded-xl btn-gradient text-sm font-semibold">Post</button>
+          <!-- Comments -->
+          <div class="surface rounded-2xl p-5 space-y-4">
+            <h3 class="font-bold text-base flex items-center gap-2">
+              <i data-lucide="message-circle" class="w-5 h-5 accent-text"></i>
+              <span data-i18n="comments">Comments</span>
+              <span id="commentCountBadge" class="text-xs px-2 py-0.5 rounded-full surface-2 muted">0</span>
+            </h3>
+
+            <form onsubmit="submitComment(event)" class="flex gap-2.5 items-start">
+              <div id="commentFormAvatar" class="w-9 h-9 rounded-full overflow-hidden flex items-center justify-center text-sm font-bold accent-bg shrink-0 mt-0.5"></div>
+              <div class="flex-1 flex flex-col sm:flex-row gap-2">
+                <input id="commentInput" type="text" required
+                  class="flex-1 surface-2 rounded-xl px-4 py-2.5 text-sm outline-none"
+                  placeholder="Write a comment..." />
+                <button type="submit" class="px-4 py-2.5 rounded-xl accent-bg text-sm font-semibold cursor-pointer shrink-0" data-i18n="post">
+                  Post
+                </button>
               </div>
             </form>
+
+            <div id="commentsList" class="space-y-3 pt-2"></div>
           </div>
         </div>
-        <aside class="xl:col-span-4"><div class="app-surface rounded-2xl overflow-hidden"><div class="px-4 py-3.5 app-border-b font-semibold text-sm">Up Next (<span id="queueCount">0</span>)</div><div id="upNextList" class="p-3 flex flex-col gap-2 max-h-[650px] overflow-y-auto thin-scroll"></div></div></aside>
-      </section>
 
-      <section id="view-categories" class="hidden flex flex-col gap-5"><h2 class="text-2xl font-bold" data-i18n="navCategories">Categories</h2><div id="categoriesOverviewGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div></section>
-      <section id="view-saved" class="hidden flex flex-col gap-5"><h2 class="text-2xl font-bold" data-i18n="navSaved">Saved Videos</h2><div id="savedGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div></section>
-
-      <section id="view-upload" class="hidden max-w-3xl mx-auto w-full flex flex-col gap-5">
-        <h2 class="text-2xl font-bold" data-i18n="navUpload">Add / Upload Video</h2>
-        <form id="uploadForm" class="app-surface rounded-3xl p-6 sm:p-8 flex flex-col gap-5 shadow-lg">
-          <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl app-surface-2">
-            <button id="tabLocalBtn" type="button" class="py-2.5 rounded-xl text-sm font-semibold btn-accent">Local Preview</button>
-            <button id="tabUrlBtn" type="button" class="py-2.5 rounded-xl text-sm font-semibold app-muted">URL / YouTube</button>
-          </div>
-          <div id="panelLocal" class="flex flex-col gap-3">
-            <div id="uploadDropzone" class="rounded-2xl border-2 border-dashed app-surface-2 p-6 text-center cursor-pointer">
-              <input id="studioFileInput" type="file" accept="video/*" class="hidden" />
-              <p id="selectedFileLabel" class="text-sm font-semibold">Click to choose a video file from your device</p>
-            </div>
-            <video id="localPreviewEl" class="hidden w-full max-h-56 rounded-2xl bg-black" controls></video>
-          </div>
-          <div id="panelUrl" class="hidden"><input id="uploadUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..." class="app-input w-full rounded-xl px-4 py-2.5 text-sm" /></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input id="uploadTitleInput" type="text" required placeholder="Video Title *" maxlength="80" class="app-input rounded-xl px-3.5 py-2.5 text-sm" />
-            <select id="uploadCategorySelect" class="app-input rounded-xl px-3.5 py-2.5 text-sm">
-              <option>Healthy Food</option><option>Nutrition Guide</option><option>The Life of Prophet Muhammad (PBUH)</option>
-              <option>School Lessons</option><option>Science &amp; Math</option><option>Language Learning</option><option>History &amp; Culture</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <input id="uploadCreatorInput" type="text" required placeholder="Creator Name *" maxlength="40" class="app-input rounded-xl px-3.5 py-2.5 text-sm" />
-            <input id="uploadCreatorBioInput" type="text" placeholder="Creator Bio / Tag" maxlength="60" class="app-input rounded-xl px-3.5 py-2.5 text-sm" />
-          </div>
-          <textarea id="uploadDescInput" rows="3" placeholder="Description..." maxlength="400" class="app-input rounded-xl px-3.5 py-2.5 text-sm resize-none"></textarea>
-          <button id="publishBtn" type="submit" class="w-full py-3 rounded-xl btn-gradient text-sm font-semibold">Publish Video</button>
-        </form>
-      </section>
-
-      <section id="view-settings" class="hidden max-w-3xl mx-auto w-full flex flex-col gap-5">
-        <h2 class="text-2xl font-bold" data-i18n="navSettings">Settings</h2>
-        <div class="app-surface rounded-3xl p-6 flex flex-col gap-6 shadow-lg">
-          <div><h3 class="text-xs font-bold uppercase app-muted mb-3">Language</h3><div class="grid grid-cols-3 gap-3">
-            <button type="button" data-lang-choice="en" class="lang-choice-btn p-3 rounded-2xl app-surface-2 text-xs font-semibold">English</button>
-            <button type="button" data-lang-choice="ku" class="lang-choice-btn p-3 rounded-2xl app-surface-2 text-xs font-semibold">کوردی</button>
-            <button type="button" data-lang-choice="ar" class="lang-choice-btn p-3 rounded-2xl app-surface-2 text-xs font-semibold">العربية</button>
-          </div></div>
-          <div class="app-border-t pt-5"><h3 class="text-xs font-bold uppercase app-muted mb-3">Appearance</h3><div class="grid grid-cols-3 gap-3">
-            <button type="button" data-theme-choice="dark" class="theme-choice-btn p-4 rounded-2xl app-surface-2 text-xs font-semibold">Dark</button>
-            <button type="button" data-theme-choice="light" class="theme-choice-btn p-4 rounded-2xl app-surface-2 text-xs font-semibold">Light</button>
-            <button type="button" data-theme-choice="sun" class="theme-choice-btn p-4 rounded-2xl app-surface-2 text-xs font-semibold">Sun Mode</button>
-          </div></div>
-          <div class="app-border-t pt-5 flex flex-col gap-2">
-            <h3 class="text-xs font-bold uppercase app-muted">Owner Mode (Pin Comments)</h3>
-            <div class="flex gap-2">
-              <input id="adminPassInput" type="password" placeholder="Owner passcode" class="app-input rounded-xl px-3.5 py-2 text-xs flex-1" />
-              <button id="adminUnlockBtn" type="button" class="px-4 py-2 rounded-xl btn-accent text-xs font-semibold">Unlock</button>
-              <button id="adminLockBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-semibold">Lock</button>
-            </div>
-            <p id="adminStatusText" class="text-[11px] app-subtle"></p>
-          </div>
-        </div>
-      </section>
-
-      <footer class="mt-auto pt-6 pb-2 text-center text-xs app-subtle app-border-t font-medium">Created by Naz Sarbast</footer>
-    </main>
-  </div>
-
-  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="app-surface rounded-3xl p-6 w-full max-w-md flex flex-col gap-4">
-      <div class="flex items-center justify-between"><h3 class="text-lg font-bold">Your Profile</h3><button id="closeProfileModal" type="button" class="w-8 h-8 rounded-lg app-surface-2">✕</button></div>
-      <div class="flex flex-col items-center gap-3">
-        <div id="modalAvatarPreview" class="w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold text-white overflow-hidden" style="background:linear-gradient(135deg,#6366f1,#a855f7)">G</div>
-        <div class="flex gap-2"><input id="avatarFileInput" type="file" accept="image/*" class="hidden" /><button id="uploadAvatarBtn" type="button" class="px-3.5 py-1.5 rounded-xl app-surface-2 text-xs font-semibold">Upload Photo</button><button id="clearAvatarBtn" type="button" class="px-3.5 py-1.5 rounded-xl app-surface-2 text-xs font-semibold">Remove</button></div>
+        <!-- Up Next -->
+        <aside class="space-y-3">
+          <h3 class="font-bold text-sm muted uppercase tracking-wide" data-i18n="upNext">More Videos</h3>
+          <div id="upNextList" class="space-y-3"></div>
+        </aside>
       </div>
-      <input id="profileNameInput" type="text" maxlength="28" placeholder="Your name" class="app-input rounded-xl px-3.5 py-2.5 text-sm" />
-      <button id="saveProfileBtn" type="button" class="w-full py-2.5 rounded-xl btn-gradient font-semibold text-sm">Save Profile</button>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t py-6 text-center text-xs muted" style="border-color: var(--border);">
+    <p class="font-semibold">Created by Naz Sarbast</p>
+  </footer>
+
+  <!-- Upload Modal -->
+  <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="surface w-full max-w-lg rounded-3xl p-6 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-extrabold" data-i18n="uploadVideo">Upload Video</h2>
+        <button type="button" onclick="closeModal('uploadModal')" class="p-1.5 rounded-xl surface-2 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl surface-2 mb-4">
+        <button type="button" id="tabLocalBtn" onclick="switchUploadTab('local')"
+          class="py-2 rounded-xl text-sm font-semibold cursor-pointer transition">
+          Local Preview
+        </button>
+        <button type="button" id="tabUrlBtn" onclick="switchUploadTab('url')"
+          class="py-2 rounded-xl text-sm font-semibold cursor-pointer transition">
+          URL / YouTube
+        </button>
+      </div>
+
+      <form onsubmit="handlePublishVideo(event)" class="space-y-3.5">
+        <div id="uploadLocalPane">
+          <label class="block text-xs font-semibold muted mb-1.5">Video File</label>
+          <input id="uploadFileInput" type="file" accept="video/*"
+            class="w-full surface-2 rounded-xl p-2.5 text-sm file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-violet-600 file:text-white cursor-pointer" />
+        </div>
+
+        <div id="uploadUrlPane" class="hidden">
+          <label class="block text-xs font-semibold muted mb-1.5">YouTube or Direct Video URL</label>
+          <input id="uploadUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=..."
+            class="w-full surface-2 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold muted mb-1">Video Title *</label>
+          <input id="uploadTitle" type="text" required placeholder="Enter video title"
+            class="w-full surface-2 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold muted mb-1">Creator Name *</label>
+            <input id="uploadCreatorName" type="text" required placeholder="Your name"
+              class="w-full surface-2 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold muted mb-1">Creator Tag / Bio</label>
+            <input id="uploadCreatorBio" type="text" placeholder="e.g. Teacher, Creator"
+              class="w-full surface-2 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold muted mb-1">Category</label>
+          <select id="uploadCategory" class="w-full surface-2 rounded-xl px-3.5 py-2.5 text-sm outline-none cursor-pointer"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold muted mb-1">Description</label>
+          <textarea id="uploadDesc" rows="3" placeholder="Tell viewers about this video..."
+            class="w-full surface-2 rounded-xl px-3.5 py-2.5 text-sm outline-none resize-none"></textarea>
+        </div>
+
+        <button type="submit" id="publishBtn"
+          class="w-full py-3 rounded-xl accent-bg font-bold text-sm shadow-lg cursor-pointer flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span data-i18n="publish">Publish Video</span>
+        </button>
+      </form>
     </div>
   </div>
 
-  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all"><div class="app-surface px-4 py-2.5 rounded-xl text-sm shadow-2xl"><span id="toastText"></span></div></div>
+  <!-- Edit Video Modal -->
+  <div id="editVideoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="surface w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold">Edit Video</h2>
+        <button type="button" onclick="closeModal('editVideoModal')" class="p-1.5 rounded-xl surface-2 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form onsubmit="saveVideoEdit(event)" class="space-y-3">
+        <input id="editVideoId" type="hidden" />
+        <div>
+          <label class="block text-xs font-semibold muted mb-1">Title</label>
+          <input id="editVideoTitle" type="text" required class="w-full surface-2 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold muted mb-1">Description</label>
+          <textarea id="editVideoDesc" rows="3" class="w-full surface-2 rounded-xl px-3.5 py-2.5 text-sm outline-none resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl accent-bg font-bold text-sm cursor-pointer">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="surface w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold" data-i18n="profile">Your Profile</h2>
+        <button type="button" onclick="closeModal('profileModal')" class="p-1.5 rounded-xl surface-2 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-3">
+        <div id="profilePreviewAvatar" class="w-20 h-20 rounded-full overflow-hidden flex items-center justify-center text-3xl accent-bg shadow-lg"></div>
+        <label class="px-3.5 py-1.5 rounded-xl surface-2 text-xs font-semibold cursor-pointer hover:opacity-80">
+          Upload Photo
+          <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+        </label>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold muted mb-2">Or pick an avatar</label>
+        <div id="avatarPicker" class="grid grid-cols-6 gap-2"></div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold muted mb-1">Display Name</label>
+        <input id="profileNameInput" type="text" maxlength="40" placeholder="Enter your name"
+          class="w-full surface-2 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
+      </div>
+
+      <button type="button" onclick="saveProfile()" class="w-full py-2.5 rounded-xl accent-bg font-bold text-sm cursor-pointer">
+        Save Profile
+      </button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="surface w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-extrabold" data-i18n="settings">Settings</h2>
+        <button type="button" onclick="closeModal('settingsModal')" class="p-1.5 rounded-xl surface-2 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Language -->
+      <div>
+        <label class="block text-xs font-semibold muted mb-2" data-i18n="language">Language</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setLanguage('en')" id="lang-en" class="py-2 rounded-xl surface-2 text-sm font-semibold cursor-pointer">English</button>
+          <button type="button" onclick="setLanguage('ku')" id="lang-ku" class="py-2 rounded-xl surface-2 text-sm font-semibold cursor-pointer">کوردی</button>
+          <button type="button" onclick="setLanguage('ar')" id="lang-ar" class="py-2 rounded-xl surface-2 text-sm font-semibold cursor-pointer">العربية</button>
+        </div>
+      </div>
+
+      <!-- Theme -->
+      <div>
+        <label class="block text-xs font-semibold muted mb-2" data-i18n="theme">Theme</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="setTheme('dark')" id="theme-dark" class="py-2 rounded-xl surface-2 text-sm font-semibold cursor-pointer flex items-center justify-center gap-1.5">
+            <i data-lucide="moon" class="w-4 h-4"></i> Dark
+          </button>
+          <button type="button" onclick="setTheme('light')" id="theme-light" class="py-2 rounded-xl surface-2 text-sm font-semibold cursor-pointer flex items-center justify-center gap-1.5">
+            <i data-lucide="sun-medium" class="w-4 h-4"></i> Light
+          </button>
+          <button type="button" onclick="setTheme('sun')" id="theme-sun" class="py-2 rounded-xl surface-2 text-sm font-semibold cursor-pointer flex items-center justify-center gap-1.5">
+            <i data-lucide="sun" class="w-4 h-4"></i> Sun
+          </button>
+        </div>
+      </div>
+
+      <!-- Color Customization -->
+      <div>
+        <label class="block text-xs font-semibold muted mb-2" data-i18n="accentColor">Accent Color</label>
+        <div id="accentPalette" class="flex flex-wrap items-center gap-2.5"></div>
+        <div class="mt-3 flex items-center gap-2">
+          <span class="text-xs muted">Custom:</span>
+          <input id="customColorInput" type="color" onchange="setAccent(this.value)"
+            class="w-9 h-9 rounded-lg border-0 bg-transparent cursor-pointer" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-xl accent-bg text-sm font-semibold shadow-2xl"></div>
 
   <script>
-    // PASTE YOUR SUPABASE PROJECT URL & ANON PUBLIC KEY HERE:
+    // =========================================================================
+    // SUPABASE CONFIGURATION — Paste your project URL & anon public key below
+    // =========================================================================
     const SUPABASE_URL = '';
     const SUPABASE_ANON_KEY = '';
-    const ADMIN_PASSCODE = 'clipstage-admin';
+    // =========================================================================
+
+    const CATEGORIES = [
+      'All',
+      'Healthy Food',
+      'Nutrition Guide',
+      'The Life of Prophet Muhammad (PBUH)',
+      'School Lessons',
+      'Science & Math',
+      'Language Learning',
+      'History & Culture'
+    ];
+
+    const AVATARS = ['😊','🌟','🎓','📚','🎧','🎨','🚀','🌸','🦋','🔥','💡','🌍'];
+    const ACCENTS = ['#7c3aed', '#e11d48', '#0ea5e9', '#10b981', '#f59e0b', '#ec4899', '#14b8a6', '#6366f1'];
 
     const I18N = {
-      en: { tagline:'Video & YouTube Studio', addVideo:'Add Video', navHome:'Home', navWatch:'Watch Player', navCategories:'Categories', navSaved:'Saved', navUpload:'Add / Upload', navSettings:'Settings', heroTitle:'Watch, rate 1–10, like & share videos together.', heroDesc:'Upload video files or paste YouTube links so everyone across all devices can watch.', editProfile:'Customize Profile', statTotal:'All Videos', statPopular:'Most Popular Video', statMostLiked:'Most Liked Video', statMostSaved:'Most Saved Video' },
-      ku: { tagline:'ستۆدیۆی ڤیدیۆ و یوتیوب', addVideo:'زیادکردنی ڤیدیۆ', navHome:'سەرەتا', navWatch:'سەیرکردن', navCategories:'بەشەکان', navSaved:'پاشەکەوتکراوەکان', navUpload:'بارکردن', navSettings:'ڕێکخستنەکان', heroTitle:'سەیری ڤیدیۆ بکە و لە ١ بۆ ١٠ هەڵسەنگێنە.', heroDesc:'ڤیدیۆکانت باربکە یان بەستەری یوتیوب دابنێ.', editProfile:'دەستکاری پڕۆفایل', statTotal:'هەموو ڤیدیۆکان', statPopular:'بەناوبانگترین ڤیدیۆ', statMostLiked:'زۆرترین لایک', statMostSaved:'زۆرترین پاشەکەوت' },
-      ar: { tagline:'استوديو الفيديو ويوتيوب', addVideo:'إضافة فيديو', navHome:'الرئيسية', navWatch:'المشاهدة', navCategories:'التصنيفات', navSaved:'المحفوظات', navUpload:'رفع فيديو', navSettings:'الإعدادات', heroTitle:'شاهد وقيّم من ١ إلى ١٠ وشارك الفيديوهات.', heroDesc:'ارفع فيديوهاتك أو الصق روابط يوتيوب ليراها الجميع.', editProfile:'تعديل الملف الشخصي', statTotal:'جميع الفيديوهات', statPopular:'الأكثر مشاهدة', statMostLiked:'الأكثر إعجاباً', statMostSaved:'الأكثر حفظاً' }
+      en: {
+        dir: 'ltr',
+        savedVideos: 'Saved',
+        upload: 'Upload',
+        allVideos: 'All Videos',
+        allVideosSub: 'Browse everything',
+        mostPopular: 'Most Popular Video',
+        mostLiked: 'Most Liked Video',
+        mostSaved: 'Most Saved Video',
+        sortNewest: 'Newest',
+        sortViews: 'Most Viewed',
+        sortLikes: 'Most Liked',
+        sortSaves: 'Most Saved',
+        sortRating: 'Highest Rated',
+        refresh: 'Refresh',
+        noVideos: 'No videos yet',
+        noVideosSub: 'Be the first to upload a video or share a YouTube link!',
+        uploadFirst: 'Upload Video',
+        backHome: 'Back to Home',
+        rateVideo: 'Rate this video (1–10)',
+        comments: 'Comments',
+        post: 'Post',
+        upNext: 'More Videos',
+        uploadVideo: 'Upload Video',
+        publish: 'Publish Video',
+        profile: 'Your Profile',
+        settings: 'Settings',
+        language: 'Language',
+        theme: 'Theme',
+        accentColor: 'Accent Color',
+        localOnlyTitle: 'Running in Local Preview mode',
+        localOnlyDesc: 'Add your Supabase URL and Anon Key in index.html to share videos, likes, comments, ratings, and saves across all devices.'
+      },
+      ku: {
+        dir: 'rtl',
+        savedVideos: 'پاشەکەوتکراوەکان',
+        upload: 'بارکردن',
+        allVideos: 'هەموو ڤیدیۆکان',
+        allVideosSub: 'بینینی هەمووان',
+        mostPopular: 'بەناوبانگترین ڤیدیۆ',
+        mostLiked: 'زۆرترین لایک',
+        mostSaved: 'زۆرترین پاشەکەوت',
+        sortNewest: 'نوێترین',
+        sortViews: 'زۆرترین بینراو',
+        sortLikes: 'زۆرترین لایک',
+        sortSaves: 'زۆرترین پاشەکەوت',
+        sortRating: 'بەرزترین هەڵسەنگاندن',
+        refresh: 'نوێکردنەوە',
+        noVideos: 'هێشتا هیچ ڤیدیۆیەک نییە',
+        noVideosSub: 'یەکەم کەس بە ڤیدیۆ یان لینکی یوتیوب دابنێیت!',
+        uploadFirst: 'ڤیدیۆ باربکە',
+        backHome: 'گەڕانەوە بۆ سەرەتا',
+        rateVideo: 'هەڵسەنگاندنی ڤیدیۆ (١–١٠)',
+        comments: 'کۆمێنتەکان',
+        post: 'ناردن',
+        upNext: 'ڤیدیۆی زیاتر',
+        uploadVideo: 'بارکردنی ڤیدیۆ',
+        publish: 'بڵاوکردنەوە',
+        profile: 'پرۆفایلەکەت',
+        settings: 'ڕێکخستنەکان',
+        language: 'زمان',
+        theme: 'ڕووکار',
+        accentColor: 'ڕەنگی سەرەکی',
+        localOnlyTitle: 'دۆخی پێشبینینی ناوخۆیی',
+        localOnlyDesc: 'تکایە Supabase URL و Anon Key لە index.html دابنێ بۆ هاوبەشکردنی ڤیدیۆکان لە نێوان هەموو ئامێرەکاندا.'
+      },
+      ar: {
+        dir: 'rtl',
+        savedVideos: 'المحفوظات',
+        upload: 'رفع',
+        allVideos: 'جميع الفيديوهات',
+        allVideosSub: 'تصفح الكل',
+        mostPopular: 'الأكثر مشاهدة',
+        mostLiked: 'الأكثر إعجاباً',
+        mostSaved: 'الأكثر حفظاً',
+        sortNewest: 'الأحدث',
+        sortViews: 'الأكثر مشاهدة',
+        sortLikes: 'الأكثر إعجاباً',
+        sortSaves: 'الأكثر حفظاً',
+        sortRating: 'الأعلى تقييماً',
+        refresh: 'تحديث',
+        noVideos: 'لا توجد فيديوهات بعد',
+        noVideosSub: 'كن أول من يرفع فيديو أو يشارك رابط يوتيوب!',
+        uploadFirst: 'رفع فيديو',
+        backHome: 'العودة للرئيسية',
+        rateVideo: 'قيّم هذا الفيديو (1–10)',
+        comments: 'التعليقات',
+        post: 'إرسال',
+        upNext: 'فيديوهات أخرى',
+        uploadVideo: 'رفع فيديو',
+        publish: 'نشر الفيديو',
+        profile: 'ملفك الشخصي',
+        settings: 'الإعدادات',
+        language: 'اللغة',
+        theme: 'المظهر',
+        accentColor: 'اللون الأساسي',
+        localOnlyTitle: 'وضع المعاينة المحلية',
+        localOnlyDesc: 'أضف Supabase URL و Anon Key داخل index.html لمشاركة الفيديوهات والتفاعلات بين جميع الأجهزة.'
+      }
     };
 
-    const CATEGORIES = ['All', 'Healthy Food', 'Nutrition Guide', 'The Life of Prophet Muhammad (PBUH)', 'School Lessons', 'Science & Math', 'Language Learning', 'History & Culture'];
-    const isCloud = () => Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
-    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    const getYouTubeId = (u) => { const m = (u || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/); return m ? m[1] : null; };
-    const saveLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+    const isCloud = () => Boolean(SUPABASE_URL.trim() && SUPABASE_ANON_KEY.trim());
 
-    const state = {
-      videos: [], activeId: null, activeView: 'home', activeCategory: 'All', sortBy: 'newest', searchQuery: '',
-      uploadTab: 'local', stagedFile: null, selectedRating: 10, theme: 'dark', lang: 'en', isAdmin: false,
-      profile: { id: 'p_' + Date.now(), name: 'Guest', avatarData: '' },
-      likes: {}, saves: {}, comments: {}, openVidMenu: null, openCmtMenu: null
-    };
+    async function sbFetch(path, options = {}) {
+      const headers = {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        'Content-Type': 'application/json',
+        ...(options.headers || {})
+      };
+      const res = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/${path}`, {
+        ...options,
+        headers
+      });
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error(err || `HTTP ${res.status}`);
+      }
+      const txt = await res.text();
+      return txt ? JSON.parse(txt) : null;
+    }
 
-    try {
-      const p = JSON.parse(localStorage.getItem('cs_prof') || 'null'); if (p && p.id) state.profile = p; else saveLocal('cs_prof', state.profile);
-      const s = JSON.parse(localStorage.getItem('cs_set') || '{}'); if (s.theme) state.theme = s.theme; if (s.lang) state.lang = s.lang; if (s.isAdmin) state.isAdmin = s.isAdmin;
-    } catch {}
-
-    async function sb(path, opts = {}) {
-      const res = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}${path}`, {
-        ...opts,
-        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json', ...(opts.headers || {}) }
+    async function sbUploadFile(file) {
+      const ext = (file.name.split('.').pop() || 'mp4').toLowerCase();
+      const filePath = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const res = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/storage/v1/object/videos/${filePath}`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': file.type || 'video/mp4'
+        },
+        body: file
       });
       if (!res.ok) throw new Error(await res.text());
-      const t = await res.text(); return t ? JSON.parse(t) : null;
+      return `${SUPABASE_URL.replace(/\/$/, '')}/storage/v1/object/public/videos/${filePath}`;
     }
 
-    async function refreshCloud() {
-      if (!isCloud()) return renderHome();
-      try {
-        const [vs, cs, ls, ss] = await Promise.all([
-          sb('/rest/v1/videos?select=*&order=created_at.desc'),
-          sb('/rest/v1/comments?select=*&order=created_at.asc'),
-          sb('/rest/v1/likes?select=*'),
-          sb('/rest/v1/saves?select=*')
-        ]);
-        state.videos = vs || [];
-        state.likes = {}; (ls || []).forEach((r) => { (state.likes[r.video_id] ||= []).push(r.profile_id); });
-        state.saves = {}; (ss || []).forEach((r) => { (state.saves[r.video_id] ||= []).push(r.profile_id); });
-        state.comments = {}; (cs || []).forEach((r) => { (state.comments[r.video_id] ||= []).push(r); });
-        renderHome();
-        if (state.activeView === 'watch' && state.activeId) renderComments();
-      } catch {}
+    // Persistent profile & settings
+    let profile = JSON.parse(localStorage.getItem('cs_prof') || 'null') || {
+      id: 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36),
+      name: 'Guest',
+      avatar: '🌟',
+      avatarImg: ''
+    };
+    localStorage.setItem('cs_prof', JSON.stringify(profile));
+
+    let settings = JSON.parse(localStorage.getItem('cs_set') || 'null') || {
+      lang: 'en',
+      theme: 'dark',
+      accent: '#7c3aed'
+    };
+
+    // App State
+    let videos = [];
+    let comments = [];
+    let likes = [];   // { video_id, user_id }
+    let saves = [];   // { video_id, user_id }
+    let ratings = []; // { video_id, user_id, score }
+
+    let currentView = 'home'; // 'home' | 'saved' | 'watch'
+    let currentVideoId = null;
+    let currentCategory = 'All';
+    let currentSort = 'newest';
+    let currentQuery = '';
+    let dashboardFilter = 'all'; // 'all' | 'popular' | 'liked' | 'saved'
+    let uploadTab = 'local';
+    let openMenuKey = null;
+
+    // Local fallback store when Supabase keys are not yet added
+    function loadLocalData() {
+      const raw = JSON.parse(localStorage.getItem('cs_local_db') || '{}');
+      videos = raw.videos || [];
+      comments = raw.comments || [];
+      likes = raw.likes || [];
+      saves = raw.saves || [];
+      ratings = raw.ratings || [];
+    }
+    function saveLocalData() {
+      localStorage.setItem('cs_local_db', JSON.stringify({ videos, comments, likes, saves, ratings }));
     }
 
-    function showToast(m) {
-      document.getElementById('toastText').textContent = m;
-      const el = document.getElementById('toast'); el.classList.remove('opacity-0','translate-y-2');
-      setTimeout(() => el.classList.add('opacity-0','translate-y-2'), 2400);
+    async function refreshAll() {
+      if (isCloud()) {
+        try {
+          const [v, c, l, s, r] = await Promise.all([
+            sbFetch('videos?select=*&order=created_at.desc'),
+            sbFetch('comments?select=*&order=created_at.asc'),
+            sbFetch('likes?select=*'),
+            sbFetch('saves?select=*'),
+            sbFetch('ratings?select=*')
+          ]);
+          videos = v || [];
+          comments = c || [];
+          likes = l || [];
+          saves = s || [];
+          ratings = r || [];
+        } catch (err) {
+          console.error('Sync error:', err);
+        }
+      } else {
+        loadLocalData();
+      }
+      renderAll();
     }
 
-    const likeCount = (id) => (state.likes[id] || []).length;
-    const saveCount = (id) => (state.saves[id] || []).length;
-    const isLiked = (id) => (state.likes[id] || []).includes(state.profile.id);
-    const isSaved = (id) => (state.saves[id] || []).includes(state.profile.id);
-    const avgRating = (id) => { const a = (state.comments[id] || []).filter((c) => c.rating > 0); return a.length ? a.reduce((s, c) => s + c.rating, 0) / a.length : 0; };
-
-    function switchView(v) {
-      state.activeView = v;
-      ['home','watch','categories','saved','upload','settings'].forEach((k) => document.getElementById(`view-${k}`).classList.toggle('hidden', k !== v));
-      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-nav') === v));
-      if (v === 'home') renderHome(); if (v === 'categories') renderCategories(); if (v === 'saved') renderSaved(); if (v === 'watch') renderUpNext();
-      lucide.createIcons();
+    // Helpers
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function updateStats() {
-      document.getElementById('statTotalVideos').textContent = state.videos.length;
-      const mySaved = state.videos.filter((v) => isSaved(v.id)).length;
-      document.getElementById('navSavedCount').textContent = mySaved;
-      const bv = [...state.videos].sort((a,b) => (b.views||0) - (a.views||0))[0];
-      const bl = [...state.videos].sort((a,b) => likeCount(b.id) - likeCount(a.id))[0];
-      const bs = [...state.videos].sort((a,b) => saveCount(b.id) - saveCount(a.id))[0];
-      document.getElementById('statPopularTitle').textContent = bv ? bv.title : '—';
-      document.getElementById('statPopularMeta').textContent = bv ? `${bv.views||0} views` : '0 views';
-      document.getElementById('statPopularCard').onclick = bv ? () => playVideo(bv.id) : null;
-      document.getElementById('statMostLikedTitle').textContent = bl ? bl.title : '—';
-      document.getElementById('statMostLikedMeta').textContent = bl ? `${likeCount(bl.id)} likes` : '0 likes';
-      document.getElementById('statMostLikedCard').onclick = bl ? () => playVideo(bl.id) : null;
-      document.getElementById('statMostSavedTitle').textContent = bs ? bs.title : '—';
-      document.getElementById('statMostSavedMeta').textContent = bs ? `${saveCount(bs.id)} saves` : '0 saves';
-      document.getElementById('statMostSavedCard').onclick = bs ? () => playVideo(bs.id) : null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
     }
 
-    function cardHTML(v) {
-      const yt = getYouTubeId(v.video_url);
-      const avg = avgRating(v.id);
-      const canManage = v.creator_id === state.profile.id || state.isAdmin;
-      return `
-        <article class="video-card app-surface rounded-2xl overflow-hidden flex flex-col relative">
-          <div data-play="${v.id}" class="relative aspect-video cursor-pointer flex items-center justify-center" style="background:linear-gradient(135deg,#6366f1,#a855f7)">
-            <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-white"><i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i></div>
-            <span class="absolute top-2 left-2 text-[10px] font-bold px-2 py-0.5 rounded bg-black/50 text-white">${esc(v.category)}</span>
-            <span class="absolute top-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded bg-black/50 text-white">${yt ? 'YouTube' : 'Video'}</span>
-          </div>
-          <div class="p-4 flex flex-col gap-2 flex-1">
-            <div class="flex items-start gap-2">
-              <div class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0 overflow-hidden" style="background:linear-gradient(135deg,#6366f1,#a855f7)">${v.creator_avatar ? `<img src="${v.creator_avatar}" class="w-full h-full object-cover"/>` : esc((v.creator_name||'C')[0].toUpperCase())}</div>
-              <div class="min-w-0 flex-1">
-                <h3 data-play="${v.id}" class="text-sm font-bold truncate cursor-pointer">${esc(v.title)}</h3>
-                <p class="text-[11px] app-subtle truncate">${esc(v.creator_name||'Creator')} · ${v.views||0} views</p>
-              </div>
-              <div class="relative">
-                <button type="button" data-vid-menu="${v.id}" class="w-7 h-7 rounded-lg hover:bg-white/10">⋮</button>
-                ${state.openVidMenu === v.id ? `<div class="absolute right-0 top-8 z-20 w-36 app-surface rounded-xl shadow-2xl py-1 flex flex-col text-xs">
-                  <button type="button" data-save="${v.id}" class="px-3 py-2 text-left hover:bg-white/10">${isSaved(v.id)?'Unsave':'Save'}</button>
-                  ${canManage ? `<button type="button" data-edit-vid="${v.id}" class="px-3 py-2 text-left hover:bg-white/10">Edit title</button><button type="button" data-del-vid="${v.id}" class="px-3 py-2 text-left text-rose-400 hover:bg-white/10">Delete</button>` : ''}
-                </div>` : ''}
-              </div>
-            </div>
-            <p class="text-xs app-muted line-clamp-2 flex-1">${esc(v.description)}</p>
-            <div class="flex items-center justify-between pt-1">
-              <span class="text-[11px] text-amber-400 font-semibold">${avg > 0 ? `★ ${avg.toFixed(1)}/10` : 'Unrated'}</span>
-              <div class="flex gap-1.5">
-                <button type="button" data-like="${v.id}" class="px-2.5 py-1 rounded-lg text-xs ${isLiked(v.id)?'text-rose-500 bg-rose-500/15':'app-surface-2'}">${isLiked(v.id)?'❤️':'🤍'} ${likeCount(v.id)}</button>
-                <button type="button" data-save="${v.id}" class="px-2.5 py-1 rounded-lg text-xs ${isSaved(v.id)?'badge-accent':'app-surface-2'}">${isSaved(v.id)?'Saved':'Save'}</button>
-              </div>
-            </div>
-          </div>
-        </article>`;
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : null;
     }
 
-    function renderHome() {
-      updateStats();
-      document.getElementById('homeCategoryChips').innerHTML = CATEGORIES.map((c) => `<button type="button" data-cat="${c}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${state.activeCategory===c?'btn-accent':'app-surface-2 app-muted'}">${c}</button>`).join('');
-      const q = state.searchQuery.toLowerCase().trim();
-      let list = state.videos.filter((v) => (state.activeCategory==='All'||v.category===state.activeCategory) && (!q || (v.title+v.description+v.creator_name+v.category).toLowerCase().includes(q)));
-      if (state.sortBy==='views') list.sort((a,b)=>(b.views||0)-(a.views||0));
-      else if (state.sortBy==='liked') list.sort((a,b)=>likeCount(b.id)-likeCount(a.id));
-      else if (state.sortBy==='saved') list.sort((a,b)=>saveCount(b.id)-saveCount(a.id));
-      else if (state.sortBy==='rated') list.sort((a,b)=>avgRating(b.id)-avgRating(a.id));
-      else if (state.sortBy==='title') list.sort((a,b)=>a.title.localeCompare(b.title));
-      document.getElementById('homeVideoCount').textContent = `${list.length} videos`;
-      document.getElementById('homeGrid').innerHTML = list.length ? list.map(cardHTML).join('') : `<div class="col-span-full app-surface rounded-3xl p-12 text-center app-muted">No videos yet. Connect your Supabase URL &amp; Anon key at the bottom of <code>index.html</code> to share videos across all devices.</div>`;
-      lucide.createIcons();
+    function getLikeCount(vid) { return likes.filter(x => x.video_id === vid).length; }
+    function getSaveCount(vid) { return saves.filter(x => x.video_id === vid).length; }
+    function hasLiked(vid) { return likes.some(x => x.video_id === vid && x.user_id === profile.id); }
+    function hasSaved(vid) { return saves.some(x => x.video_id === vid && x.user_id === profile.id); }
+    function getRatingStats(vid) {
+      const arr = ratings.filter(x => x.video_id === vid);
+      if (!arr.length) return { avg: 0, count: 0, mine: 0 };
+      const sum = arr.reduce((a, b) => a + Number(b.score || 0), 0);
+      const mine = arr.find(x => x.user_id === profile.id)?.score || 0;
+      return { avg: sum / arr.length, count: arr.length, mine: Number(mine) };
+    }
+
+    function avatarHtml(img, emoji, sizeClass = 'w-9 h-9 text-sm') {
+      if (img) return `<img src="${esc(img)}" class="${sizeClass} rounded-full object-cover" alt="" />`;
+      return `<span class="${sizeClass} rounded-full flex items-center justify-center accent-bg font-bold">${esc(emoji || '🌟')}</span>`;
+    }
+
+    // Theme, Language, Accent
+    function applySettings() {
+      document.documentElement.setAttribute('data-theme', settings.theme);
+      document.documentElement.style.setProperty('--accent', settings.accent);
+      document.documentElement.style.setProperty('--accent-hover', settings.accent);
+      document.documentElement.style.setProperty('--accent-soft', settings.accent + '2d');
+
+      const t = I18N[settings.lang] || I18N.en;
+      document.documentElement.lang = settings.lang;
+      document.documentElement.dir = t.dir;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (t[k]) el.textContent = t[k];
+      });
+
+      ['en', 'ku', 'ar'].forEach(l => {
+        const btn = document.getElementById('lang-' + l);
+        if (btn) btn.classList.toggle('accent-ring', settings.lang === l);
+      });
+      ['dark', 'light', 'sun'].forEach(th => {
+        const btn = document.getElementById('theme-' + th);
+        if (btn) btn.classList.toggle('accent-ring', settings.theme === th);
+      });
+      document.getElementById('customColorInput').value = settings.accent;
+
+      const pal = document.getElementById('accentPalette');
+      pal.innerHTML = ACCENTS.map(c =>
+        `<button type="button" onclick="setAccent('${c}')" class="w-8 h-8 rounded-full cursor-pointer border-2 transition ${settings.accent.toLowerCase() === c ? 'scale-110 border-white shadow-lg' : 'border-transparent'}" style="background:${c}"></button>`
+      ).join('');
+    }
+
+    function setLanguage(lang) {
+      settings.lang = lang;
+      localStorage.setItem('cs_set', JSON.stringify(settings));
+      applySettings();
+      renderAll();
+    }
+    function setTheme(theme) {
+      settings.theme = theme;
+      localStorage.setItem('cs_set', JSON.stringify(settings));
+      applySettings();
+    }
+    function setAccent(color) {
+      settings.accent = color;
+      localStorage.setItem('cs_set', JSON.stringify(settings));
+      applySettings();
+    }
+
+    // Navigation
+    function navigate(view) {
+      currentView = view;
+      closeAllMenus();
+      document.getElementById('homeView').classList.toggle('hidden', view === 'watch');
+      document.getElementById('watchView').classList.toggle('hidden', view !== 'watch');
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setDashboardFilter(filter) {
+      currentView = 'home';
+      dashboardFilter = filter;
+      document.getElementById('homeView').classList.remove('hidden');
+      document.getElementById('watchView').classList.add('hidden');
+      renderAll();
+    }
+
+    function handleSearch(val) {
+      currentQuery = val.trim().toLowerCase();
+      document.getElementById('searchInput').value = val;
+      document.getElementById('searchInputMobile').value = val;
+      renderGrid();
+    }
+
+    function handleSort(val) {
+      currentSort = val;
+      renderGrid();
+    }
+
+    // Render Header & Dashboard
+    function renderHeader() {
+      document.getElementById('headerAvatar').innerHTML = profile.avatarImg
+        ? `<img src="${esc(profile.avatarImg)}" class="w-full h-full object-cover" />`
+        : esc(profile.avatar || '🌟');
+      document.getElementById('headerName').textContent = profile.name || 'Guest';
+      document.getElementById('commentFormAvatar').innerHTML = profile.avatarImg
+        ? `<img src="${esc(profile.avatarImg)}" class="w-full h-full object-cover" />`
+        : esc(profile.avatar || '🌟');
+      document.getElementById('cloudNotice').classList.toggle('hidden', isCloud());
     }
 
     function renderCategories() {
-      document.getElementById('categoriesOverviewGrid').innerHTML = CATEGORIES.filter((c)=>c!=='All').map((c) => `<button type="button" data-open-cat="${c}" class="app-surface rounded-2xl p-5 text-left"><p class="font-bold">${c}</p><p class="text-xs app-muted mt-1">${state.videos.filter((v)=>v.category===c).length} videos</p></button>`).join('');
-    }
-    function renderSaved() {
-      const list = state.videos.filter((v) => isSaved(v.id));
-      document.getElementById('savedGrid').innerHTML = list.length ? list.map(cardHTML).join('') : `<div class="col-span-full app-surface rounded-3xl p-12 text-center app-muted">No saved videos yet.</div>`;
-      lucide.createIcons();
-    }
-    function renderUpNext() {
-      document.getElementById('queueCount').textContent = state.videos.length;
-      document.getElementById('upNextList').innerHTML = state.videos.map((v) => `<div data-play="${v.id}" class="p-2.5 rounded-xl cursor-pointer ${v.id===state.activeId?'badge-accent':'app-surface-2'}"><p class="text-xs font-semibold truncate">${esc(v.title)}</p><p class="text-[11px] app-muted">${esc(v.creator_name)} · ${v.views||0} views</p></div>`).join('');
-    }
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map(cat =>
+        `<button type="button" onclick="selectCategory('${esc(cat)}')"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition ${currentCategory === cat ? 'accent-bg shadow' : 'surface-2 muted hover:opacity-90'}">
+          ${esc(cat)}
+        </button>`
+      ).join('');
 
-    async function playVideo(id) {
-      const v = state.videos.find((x) => x.id === id); if (!v) return;
-      state.activeId = id;
-      if (v.creator_id !== state.profile.id) {
-        v.views = (v.views || 0) + 1;
-        if (isCloud()) sb(`/rest/v1/videos?id=eq.${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify({ views: v.views }) }).catch(()=>{});
+      const sel = document.getElementById('uploadCategory');
+      if (!sel.options.length) {
+        sel.innerHTML = CATEGORIES.filter(c => c !== 'All').map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
       }
-      switchView('watch');
-      document.getElementById('watchEmpty').classList.add('hidden');
-      document.getElementById('watchVideoWrap').classList.remove('hidden');
-      document.getElementById('watchInfoCard').classList.remove('hidden');
-      const yt = getYouTubeId(v.video_url);
-      const ve = document.getElementById('videoEl'), ye = document.getElementById('youtubeEl');
-      if (yt) { ve.pause(); ve.classList.add('hidden'); ye.classList.remove('hidden'); ye.src = `https://www.youtube.com/embed/${yt}?autoplay=1&rel=0`; }
-      else { ye.src = ''; ye.classList.add('hidden'); ve.classList.remove('hidden'); ve.src = v.video_url; ve.play().catch(()=>{}); }
-      document.getElementById('watchTitle').textContent = v.title;
-      document.getElementById('watchCategory').textContent = v.category;
-      document.getElementById('watchMeta').textContent = `${v.creator_name||'Creator'} · ${v.views||0} views`;
-      document.getElementById('watchCreatorBio').textContent = v.creator_bio || '';
-      document.getElementById('watchDesc').textContent = v.description || '';
-      document.getElementById('watchLikeCount').textContent = likeCount(id);
-      document.getElementById('watchLikeBtn').classList.toggle('text-rose-500', isLiked(id));
-      document.getElementById('watchSaveLabel').textContent = isSaved(id) ? 'Saved' : 'Save';
-      document.getElementById('watchDeleteBtn').classList.toggle('hidden', !(v.creator_id===state.profile.id || state.isAdmin));
-      renderComments(); renderUpNext();
     }
 
-    function renderComments() {
-      const v = state.videos.find((x) => x.id === state.activeId);
-      const isVC = v && v.creator_id === state.profile.id;
-      const list = [...(state.comments[state.activeId] || [])].sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
-      document.getElementById('commentCount').textContent = list.length;
-      const avg = avgRating(state.activeId);
-      document.getElementById('commentAvgLabel').textContent = avg ? `★ ${avg.toFixed(1)}/10` : '';
-      document.getElementById('watchAvgRating').textContent = avg ? `★ ${avg.toFixed(1)}/10` : '';
-      const box = document.getElementById('commentsList'), empty = document.getElementById('commentsEmpty');
-      if (!list.length) { box.innerHTML = ''; box.appendChild(empty); empty.classList.remove('hidden'); return; }
+    function selectCategory(cat) {
+      currentCategory = cat;
+      renderAll();
+    }
+
+    function renderDashboard() {
+      document.getElementById('statAllCount').textContent = videos.length;
+
+      const byViews = [...videos].sort((a, b) => (b.views || 0) - (a.views || 0))[0];
+      document.getElementById('statPopularCount').textContent = byViews ? `${byViews.views || 0} views` : '0';
+      document.getElementById('statPopularTitle').textContent = byViews ? byViews.title : '—';
+
+      const byLikes = [...videos].sort((a, b) => getLikeCount(b.id) - getLikeCount(a.id))[0];
+      document.getElementById('statLikedCount').textContent = byLikes ? getLikeCount(byLikes.id) : 0;
+      document.getElementById('statLikedTitle').textContent = byLikes ? byLikes.title : '—';
+
+      const bySaves = [...videos].sort((a, b) => getSaveCount(b.id) - getSaveCount(a.id))[0];
+      document.getElementById('statSavedCount').textContent = bySaves ? getSaveCount(bySaves.id) : 0;
+      document.getElementById('statSavedTitle').textContent = bySaves ? bySaves.title : '—';
+
+      ['all', 'popular', 'liked', 'saved'].forEach(k => {
+        const el = document.getElementById('dash-' + k);
+        if (el) el.classList.toggle('accent-ring', currentView === 'home' && dashboardFilter === k);
+      });
+    }
+
+    function getFilteredVideos() {
+      let list = [...videos];
+
+      if (currentView === 'saved') {
+        list = list.filter(v => hasSaved(v.id));
+      } else if (dashboardFilter === 'popular' && list.length) {
+        list.sort((a, b) => (b.views || 0) - (a.views || 0));
+        list = [list[0]];
+      } else if (dashboardFilter === 'liked' && list.length) {
+        list.sort((a, b) => getLikeCount(b.id) - getLikeCount(a.id));
+        list = [list[0]];
+      } else if (dashboardFilter === 'saved' && list.length) {
+        list.sort((a, b) => getSaveCount(b.id) - getSaveCount(a.id));
+        list = [list[0]];
+      }
+
+      if (currentCategory !== 'All' && dashboardFilter === 'all') {
+        list = list.filter(v => v.category === currentCategory);
+      }
+
+      if (currentQuery) {
+        list = list.filter(v =>
+          (v.title || '').toLowerCase().includes(currentQuery) ||
+          (v.creator_name || '').toLowerCase().includes(currentQuery) ||
+          (v.description || '').toLowerCase().includes(currentQuery)
+        );
+      }
+
+      if (dashboardFilter === 'all' || currentView === 'saved') {
+        if (currentSort === 'views') list.sort((a, b) => (b.views || 0) - (a.views || 0));
+        else if (currentSort === 'likes') list.sort((a, b) => getLikeCount(b.id) - getLikeCount(a.id));
+        else if (currentSort === 'saves') list.sort((a, b) => getSaveCount(b.id) - getSaveCount(a.id));
+        else if (currentSort === 'rating') list.sort((a, b) => getRatingStats(b.id).avg - getRatingStats(a.id).avg);
+        else list.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      }
+
+      return list;
+    }
+
+    function renderGrid() {
+      const t = I18N[settings.lang] || I18N.en;
+      const heading = document.getElementById('sectionHeading');
+      if (currentView === 'saved') heading.textContent = t.savedVideos;
+      else if (dashboardFilter === 'popular') heading.textContent = t.mostPopular;
+      else if (dashboardFilter === 'liked') heading.textContent = t.mostLiked;
+      else if (dashboardFilter === 'saved') heading.textContent = t.mostSaved;
+      else heading.textContent = currentCategory === 'All' ? t.allVideos : currentCategory;
+
+      const list = getFilteredVideos();
+      const grid = document.getElementById('videoGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
       empty.classList.add('hidden');
-      box.innerHTML = list.map((c) => {
-        const mine = c.profile_id === state.profile.id;
-        return `<div class="app-surface-2 rounded-xl px-3.5 py-2.5 flex items-start gap-2.5 relative ${c.pinned?'ring-1 ring-indigo-400/50':''}">
-          <div class="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold text-white shrink-0 overflow-hidden" style="background:linear-gradient(135deg,#6366f1,#a855f7)">${c.avatar_data?`<img src="${c.avatar_data}" class="w-full h-full object-cover"/>`:esc((c.author||'U')[0].toUpperCase())}</div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-2 flex-wrap"><span class="text-xs font-semibold">${esc(c.author)}</span>${c.pinned?'<span class="text-[10px] text-indigo-300">📌 Pinned</span>':''}${c.rating?`<span class="text-[11px] text-amber-400">★ ${c.rating}/10</span>`:''}${c.creator_heart?'<span class="text-[11px] text-rose-400">❤️ by Creator</span>':''}</div>
-            <p class="text-sm mt-0.5">${esc(c.body)}</p>
-            ${(c.replies||[]).map((r)=>`<p class="text-xs app-muted mt-1 pl-2 border-l border-slate-500/30"><strong>${esc(r.author)}:</strong> ${esc(r.text)}</p>`).join('')}
-          </div>
-          <div class="relative"><button type="button" data-cmt-menu="${c.id}" class="w-7 h-7 rounded hover:bg-white/10">⋮</button>
-          ${state.openCmtMenu===c.id?`<div class="absolute right-0 top-8 z-20 w-40 app-surface rounded-xl shadow-2xl py-1 flex flex-col text-xs">
-            ${mine?`<button type="button" data-edit-cmt="${c.id}" class="px-3 py-2 text-left hover:bg-white/10">Edit</button><button type="button" data-del-cmt="${c.id}" class="px-3 py-2 text-left text-rose-400 hover:bg-white/10">Delete</button>`:''}
-            ${state.isAdmin?`<button type="button" data-pin-cmt="${c.id}" class="px-3 py-2 text-left hover:bg-white/10">${c.pinned?'Unpin':'Pin'}</button>`:''}
-            ${isVC?`<button type="button" data-heart-cmt="${c.id}" class="px-3 py-2 text-left hover:bg-white/10">${c.creator_heart?'Unheart':'Heart ❤️'}</button><button type="button" data-reply-cmt="${c.id}" class="px-3 py-2 text-left hover:bg-white/10">Reply</button>`:''}
-          </div>`:''}</div>
-        </div>`;
+
+      grid.innerHTML = list.map(v => {
+        const ytId = extractYouTubeId(v.video_url);
+        const thumb = ytId
+          ? `<img src="https://img.youtube.com/vi/${ytId}/hqdefault.jpg" class="w-full h-full object-cover" alt="${esc(v.title)}" />`
+          : `<video src="${esc(v.video_url)}" class="w-full h-full object-cover" muted preload="metadata"></video>`;
+        const lCount = getLikeCount(v.id);
+        const sCount = getSaveCount(v.id);
+        const liked = hasLiked(v.id);
+        const saved = hasSaved(v.id);
+        const r = getRatingStats(v.id);
+        const isOwner = v.creator_id === profile.id;
+        const menuKey = `vid_${v.id}`;
+
+        return `
+          <article class="surface rounded-2xl shadow-sm hover:shadow-xl transition flex flex-col overflow-visible relative">
+            <div onclick="openWatch('${esc(v.id)}')" class="aspect-video w-full bg-black rounded-t-2xl overflow-hidden relative cursor-pointer group">
+              ${thumb}
+              <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full accent-bg flex items-center justify-center shadow-lg">
+                  <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                </div>
+              </div>
+              ${r.count ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-black/75 text-amber-400 text-xs font-bold flex items-center gap-1">★ ${r.avg.toFixed(1)}</span>` : ''}
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 onclick="openWatch('${esc(v.id)}')" class="font-bold text-sm line-clamp-2 cursor-pointer hover:underline flex-1">${esc(v.title)}</h3>
+                <div class="relative shrink-0">
+                  <button type="button" onclick="toggleCardMenu(event, '${menuKey}')" class="p-1.5 rounded-lg hover:bg-white/10 cursor-pointer" title="More options">
+                    <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                  </button>
+                  <div id="menu_${menuKey}" class="menu-popover ${openMenuKey === menuKey ? '' : 'hidden'}">
+                    <button type="button" onclick="toggleSave('${esc(v.id)}'); closeAllMenus();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-white/10 flex items-center gap-2 cursor-pointer">
+                      <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> ${saved ? 'Unsave Video' : 'Save Video'}
+                    </button>
+                    ${isOwner ? `
+                      <button type="button" onclick="openEditVideo('${esc(v.id)}'); closeAllMenus();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-white/10 flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Video
+                      </button>
+                      <button type="button" onclick="deleteVideo('${esc(v.id)}'); closeAllMenus();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-400 hover:bg-rose-500/10 flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete Video
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 mt-auto">
+                ${avatarHtml(v.creator_avatar_img, v.creator_avatar, 'w-7 h-7 text-xs shrink-0')}
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-semibold truncate">${esc(v.creator_name || 'Creator')}</p>
+                  <p class="text-[11px] muted truncate">${v.views || 0} views • ${esc(v.category || '')}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t" style="border-color: var(--border);">
+                <button type="button" onclick="toggleLike('${esc(v.id)}')" class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer ${liked ? 'text-rose-500' : 'muted hover:text-rose-400'}">
+                  <i data-lucide="heart" class="w-4 h-4 ${liked ? 'fill-rose-500 text-rose-500' : ''}"></i> ${lCount}
+                </button>
+                <button type="button" onclick="openWatch('${esc(v.id)}')" class="flex items-center gap-1.5 text-xs font-semibold muted hover:underline cursor-pointer">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i> ${comments.filter(c => c.video_id === v.id).length}
+                </button>
+                <button type="button" onclick="toggleSave('${esc(v.id)}')" class="flex items-center gap-1.5 text-xs font-semibold cursor-pointer ${saved ? 'accent-text' : 'muted'}">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-current' : ''}"></i> ${sCount}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
       }).join('');
     }
 
-    document.body.addEventListener('click', async (e) => {
-      const nav = e.target.closest('[data-nav]'); if (nav) return switchView(nav.getAttribute('data-nav'));
-      const cat = e.target.closest('[data-cat]'); if (cat) { state.activeCategory = cat.getAttribute('data-cat'); return renderHome(); }
-      const oc = e.target.closest('[data-open-cat]'); if (oc) { state.activeCategory = oc.getAttribute('data-open-cat'); return switchView('home'); }
-      const play = e.target.closest('[data-play]'); if (play) return playVideo(play.getAttribute('data-play'));
-      const rate = e.target.closest('[data-rate]'); if (rate) { state.selectedRating = +rate.getAttribute('data-rate'); return renderRatingPicker(); }
+    // Watch View
+    async function openWatch(id) {
+      const v = videos.find(x => x.id === id);
+      if (!v) return;
+      currentVideoId = id;
+      currentView = 'watch';
+      closeAllMenus();
 
-      const like = e.target.closest('[data-like]');
-      if (like) {
-        e.stopPropagation(); const id = like.getAttribute('data-like');
-        if (isLiked(id)) { state.likes[id] = state.likes[id].filter((x)=>x!==state.profile.id); if (isCloud()) await sb(`/rest/v1/likes?video_id=eq.${id}&profile_id=eq.${state.profile.id}`, { method:'DELETE' }).catch(()=>{}); }
-        else { (state.likes[id] ||= []).push(state.profile.id); if (isCloud()) await sb('/rest/v1/likes', { method:'POST', body:JSON.stringify({ video_id:id, profile_id:state.profile.id }) }).catch(()=>{}); }
-        return renderHome();
+      // View counting rule: DO NOT count creator's own view
+      if (v.creator_id !== profile.id) {
+        v.views = (v.views || 0) + 1;
+        if (isCloud()) {
+          sbFetch(`videos?id=eq.${encodeURIComponent(id)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ views: v.views })
+          }).catch(() => {});
+        } else {
+          saveLocalData();
+        }
       }
-      const save = e.target.closest('[data-save]');
-      if (save) {
-        e.stopPropagation(); const id = save.getAttribute('data-save');
-        if (isSaved(id)) { state.saves[id] = state.saves[id].filter((x)=>x!==state.profile.id); if (isCloud()) await sb(`/rest/v1/saves?video_id=eq.${id}&profile_id=eq.${state.profile.id}`, { method:'DELETE' }).catch(()=>{}); }
-        else { (state.saves[id] ||= []).push(state.profile.id); if (isCloud()) await sb('/rest/v1/saves', { method:'POST', body:JSON.stringify({ video_id:id, profile_id:state.profile.id }) }).catch(()=>{}); }
-        state.openVidMenu = null; return renderHome();
-      }
-      const vm = e.target.closest('[data-vid-menu]'); if (vm) { e.stopPropagation(); state.openVidMenu = state.openVidMenu===vm.getAttribute('data-vid-menu')?null:vm.getAttribute('data-vid-menu'); return renderHome(); }
-      const ev = e.target.closest('[data-edit-vid]'); if (ev) { const id = ev.getAttribute('data-edit-vid'); const v = state.videos.find((x)=>x.id===id); const nt = prompt('Edit title:', v?.title||''); if (v && nt) { v.title = nt; if (isCloud()) await sb(`/rest/v1/videos?id=eq.${id}`, { method:'PATCH', body:JSON.stringify({ title:nt }) }).catch(()=>{}); } state.openVidMenu = null; return renderHome(); }
-      const dv = e.target.closest('[data-del-vid]'); if (dv) { const id = dv.getAttribute('data-del-vid'); if (isCloud()) await sb(`/rest/v1/videos?id=eq.${id}`, { method:'DELETE' }).catch(()=>{}); state.videos = state.videos.filter((x)=>x.id!==id); state.openVidMenu = null; return renderHome(); }
 
-      const cm = e.target.closest('[data-cmt-menu]'); if (cm) { e.stopPropagation(); state.openCmtMenu = state.openCmtMenu===cm.getAttribute('data-cmt-menu')?null:cm.getAttribute('data-cmt-menu'); return renderComments(); }
-      const ec = e.target.closest('[data-edit-cmt]'); if (ec) { const c = (state.comments[state.activeId]||[]).find((x)=>x.id===ec.getAttribute('data-edit-cmt')); const t = prompt('Edit comment:', c?.body||''); if (c && t) { c.body = t; if (isCloud()) await sb(`/rest/v1/comments?id=eq.${c.id}`, { method:'PATCH', body:JSON.stringify({ body:t }) }).catch(()=>{}); } state.openCmtMenu = null; return renderComments(); }
-      const dc = e.target.closest('[data-del-cmt]'); if (dc) { const cid = dc.getAttribute('data-del-cmt'); if (isCloud()) await sb(`/rest/v1/comments?id=eq.${cid}`, { method:'DELETE' }).catch(()=>{}); state.comments[state.activeId] = (state.comments[state.activeId]||[]).filter((x)=>x.id!==cid); state.openCmtMenu = null; return renderComments(); }
-      const pc = e.target.closest('[data-pin-cmt]'); if (pc && state.isAdmin) { const c = (state.comments[state.activeId]||[]).find((x)=>x.id===pc.getAttribute('data-pin-cmt')); if (c) { c.pinned = !c.pinned; if (isCloud()) await sb(`/rest/v1/comments?id=eq.${c.id}`, { method:'PATCH', body:JSON.stringify({ pinned:c.pinned }) }).catch(()=>{}); } state.openCmtMenu = null; return renderComments(); }
-      const hc = e.target.closest('[data-heart-cmt]'); if (hc) { const c = (state.comments[state.activeId]||[]).find((x)=>x.id===hc.getAttribute('data-heart-cmt')); if (c) { c.creator_heart = !c.creator_heart; if (isCloud()) await sb(`/rest/v1/comments?id=eq.${c.id}`, { method:'PATCH', body:JSON.stringify({ creator_heart:c.creator_heart }) }).catch(()=>{}); } state.openCmtMenu = null; return renderComments(); }
-      const rc = e.target.closest('[data-reply-cmt]'); if (rc) { const c = (state.comments[state.activeId]||[]).find((x)=>x.id===rc.getAttribute('data-reply-cmt')); const t = prompt('Reply:'); if (c && t) { (c.replies ||= []).push({ author: state.profile.name, text: t }); if (isCloud()) await sb(`/rest/v1/comments?id=eq.${c.id}`, { method:'PATCH', body:JSON.stringify({ replies:c.replies }) }).catch(()=>{}); } state.openCmtMenu = null; return renderComments(); }
-      if (state.openVidMenu || state.openCmtMenu) { state.openVidMenu = null; state.openCmtMenu = null; renderHome(); if (state.activeId) renderComments(); }
-    });
+      const ytId = extractYouTubeId(v.video_url);
+      document.getElementById('playerContainer').innerHTML = ytId
+        ? `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+        : `<video src="${esc(v.video_url)}" class="w-full h-full" controls autoplay></video>`;
 
-    function renderRatingPicker() {
-      document.getElementById('ratingPicker').innerHTML = Array.from({length:10},(_,i)=>`<button type="button" data-rate="${i+1}" class="w-7 h-7 rounded-lg text-xs font-bold ${i+1<=state.selectedRating?'bg-amber-400 text-slate-900':'app-surface-2 app-muted'}">${i+1}</button>`).join('');
-      document.getElementById('selectedRatingLabel').textContent = `${state.selectedRating} / 10`;
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('watchView').classList.remove('hidden');
+      renderWatch();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    document.getElementById('commentForm').addEventListener('submit', async (e) => {
-      e.preventDefault(); if (!state.activeId) return;
-      const body = document.getElementById('commentTextInput').value.trim(); if (!body) return;
-      const c = { id:'c_'+Date.now(), video_id:state.activeId, profile_id:state.profile.id, author:document.getElementById('commentAuthorInput').value.trim()||state.profile.name, avatar_data:state.profile.avatarData, body, rating:state.selectedRating, pinned:false, creator_heart:false, replies:[] };
-      if (isCloud()) await sb('/rest/v1/comments', { method:'POST', body:JSON.stringify(c) }).catch(()=>{});
-      (state.comments[state.activeId] ||= []).push(c); document.getElementById('commentTextInput').value = ''; renderComments(); showToast('Posted!');
-    });
+    function renderWatch() {
+      const v = videos.find(x => x.id === currentVideoId);
+      if (!v) return;
 
-    document.getElementById('uploadDropzone').addEventListener('click', () => document.getElementById('studioFileInput').click());
-    document.getElementById('studioFileInput').addEventListener('change', (e) => {
-      const f = e.target.files[0]; if (!f) return; state.stagedFile = f;
-      document.getElementById('selectedFileLabel').textContent = f.name;
-      const p = document.getElementById('localPreviewEl'); p.src = URL.createObjectURL(f); p.classList.remove('hidden');
-    });
-    document.getElementById('tabLocalBtn').addEventListener('click', () => { state.uploadTab='local'; document.getElementById('panelLocal').classList.remove('hidden'); document.getElementById('panelUrl').classList.add('hidden'); });
-    document.getElementById('tabUrlBtn').addEventListener('click', () => { state.uploadTab='url'; document.getElementById('panelUrl').classList.remove('hidden'); document.getElementById('panelLocal').classList.add('hidden'); });
+      document.getElementById('watchTitle').textContent = v.title;
+      document.getElementById('watchViews').textContent = `${v.views || 0} views`;
+      document.getElementById('watchCategory').textContent = v.category || '';
+      document.getElementById('watchDate').textContent = v.created_at ? new Date(v.created_at).toLocaleDateString() : '';
+      document.getElementById('watchDescription').textContent = v.description || '';
+      document.getElementById('watchCreatorName').textContent = v.creator_name || 'Creator';
+      document.getElementById('watchCreatorBio').textContent = v.creator_bio || '';
+      document.getElementById('watchCreatorAvatar').innerHTML = v.creator_avatar_img
+        ? `<img src="${esc(v.creator_avatar_img)}" class="w-full h-full object-cover" />`
+        : esc(v.creator_avatar || '🌟');
 
-    document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+      // Like button
+      const liked = hasLiked(v.id);
+      const likeBtn = document.getElementById('watchLikeBtn');
+      likeBtn.className = `px-4 py-2 rounded-xl surface-2 flex items-center gap-2 text-sm font-semibold cursor-pointer transition ${liked ? 'text-rose-500 ring-1 ring-rose-500/40' : ''}`;
+      likeBtn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${liked ? 'fill-rose-500 text-rose-500' : ''}"></i> <span>${getLikeCount(v.id)}</span>`;
+
+      // Save button
+      const saved = hasSaved(v.id);
+      const saveBtn = document.getElementById('watchSaveBtn');
+      saveBtn.className = `px-4 py-2 rounded-xl surface-2 flex items-center gap-2 text-sm font-semibold cursor-pointer transition ${saved ? 'accent-text ring-1' : ''}`;
+      saveBtn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-current' : ''}"></i> <span>${saved ? 'Saved' : 'Save'}</span> <span class="text-xs opacity-75">${getSaveCount(v.id)}</span>`;
+
+      // Watch 3-dot menu
+      const isOwner = v.creator_id === profile.id;
+      document.getElementById('watchMenuPopover').innerHTML = `
+        <button type="button" onclick="toggleSave('${esc(v.id)}'); closeAllMenus();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-white/10 flex items-center gap-2 cursor-pointer">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5"></i> ${saved ? 'Unsave Video' : 'Save Video'}
+        </button>
+        ${isOwner ? `
+          <button type="button" onclick="openEditVideo('${esc(v.id)}'); closeAllMenus();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-white/10 flex items-center gap-2 cursor-pointer">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Video
+          </button>
+          <button type="button" onclick="deleteVideo('${esc(v.id)}'); closeAllMenus();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-400 hover:bg-rose-500/10 flex items-center gap-2 cursor-pointer">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete Video
+          </button>
+        ` : ''}
+      `;
+
+      // Rating 1–10
+      const r = getRatingStats(v.id);
+      document.getElementById('watchRatingAvg').textContent = r.count ? `Average: ${r.avg.toFixed(1)} / 10 (${r.count})` : 'No ratings yet';
+      document.getElementById('ratingButtons').innerHTML = Array.from({ length: 10 }, (_, i) => i + 1).map(n =>
+        `<button type="button" onclick="rateVideo('${esc(v.id)}', ${n})"
+          class="w-9 h-9 rounded-xl text-xs font-bold cursor-pointer transition ${r.mine === n ? 'accent-bg shadow' : 'surface-2 muted hover:opacity-80'}">${n}</button>`
+      ).join('');
+
+      // Comments
+      const vComments = comments.filter(c => c.video_id === v.id);
+      document.getElementById('commentCountBadge').textContent = vComments.length;
+      document.getElementById('commentsList').innerHTML = vComments.length
+        ? vComments.map(c => {
+            const mine = c.user_id === profile.id;
+            const cKey = `cmt_${c.id}`;
+            return `
+              <div class="p-3.5 rounded-2xl surface-2 flex items-start gap-3 relative overflow-visible">
+                ${avatarHtml(c.user_avatar_img, c.user_avatar, 'w-8 h-8 text-xs shrink-0')}
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold">${esc(c.user_name || 'User')}</span>
+                      <span class="text-[11px] muted">${c.created_at ? new Date(c.created_at).toLocaleDateString() : ''}</span>
+                    </div>
+                    ${mine ? `
+                      <div class="relative shrink-0">
+                        <button type="button" onclick="toggleCardMenu(event, '${cKey}')" class="p-1 rounded-lg hover:bg-white/10 cursor-pointer" title="Comment options">
+                          <i data-lucide="more-vertical" class="w-4 h-4"></i>
+                        </button>
+                        <div id="menu_${cKey}" class="menu-popover ${openMenuKey === cKey ? '' : 'hidden'}">
+                          <button type="button" onclick="editComment('${esc(c.id)}'); closeAllMenus();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold hover:bg-white/10 flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
+                          </button>
+                          <button type="button" onclick="deleteComment('${esc(c.id)}'); closeAllMenus();" class="w-full px-3.5 py-2.5 text-left text-xs font-semibold text-rose-400 hover:bg-rose-500/10 flex items-center gap-2 cursor-pointer">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+                          </button>
+                        </div>
+                      </div>
+                    ` : ''}
+                  </div>
+                  <p class="text-sm mt-1 whitespace-pre-line">${esc(c.text)}</p>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<p class="text-sm muted text-center py-4">No comments yet. Be the first!</p>`;
+
+      // Up next
+      const others = videos.filter(x => x.id !== v.id).slice(0, 6);
+      document.getElementById('upNextList').innerHTML = others.map(o => {
+        const oYt = extractYouTubeId(o.video_url);
+        const oThumb = oYt
+          ? `<img src="https://img.youtube.com/vi/${oYt}/mqdefault.jpg" class="w-full h-full object-cover" />`
+          : `<video src="${esc(o.video_url)}" class="w-full h-full object-cover" muted preload="metadata"></video>`;
+        return `
+          <div onclick="openWatch('${esc(o.id)}')" class="flex gap-2.5 p-2 rounded-2xl surface hover:opacity-90 cursor-pointer">
+            <div class="w-28 aspect-video rounded-xl overflow-hidden bg-black shrink-0">${oThumb}</div>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold line-clamp-2">${esc(o.title)}</p>
+              <p class="text-[11px] muted mt-1 truncate">${esc(o.creator_name || 'Creator')}</p>
+              <p class="text-[11px] muted">${o.views || 0} views</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 3-Dot Menu Controls (FIXED)
+    function toggleCardMenu(e, key) {
       e.preventDefault();
-      let video_url = state.uploadTab==='url' ? document.getElementById('uploadUrlInput').value.trim() : '';
-      if (state.uploadTab==='local' && state.stagedFile) {
-        if (isCloud()) {
-          const fname = `${Date.now()}_${state.stagedFile.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
-          const up = await fetch(`${SUPABASE_URL.replace(/\/$/,'')}/storage/v1/object/videos/${fname}`, { method:'POST', headers:{ apikey:SUPABASE_ANON_KEY, Authorization:`Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': state.stagedFile.type||'video/mp4' }, body: state.stagedFile });
-          if (up.ok) video_url = `${SUPABASE_URL.replace(/\/$/,'')}/storage/v1/object/public/videos/${fname}`;
-        } else { video_url = URL.createObjectURL(state.stagedFile); }
+      e.stopPropagation();
+      const willOpen = openMenuKey !== key;
+      closeAllMenus();
+      if (willOpen) {
+        openMenuKey = key;
+        const el = document.getElementById('menu_' + key);
+        if (el) el.classList.remove('hidden');
       }
-      if (!video_url) return showToast('Add a video file or URL.');
-      const v = { id:'v_'+Date.now(), title:document.getElementById('uploadTitleInput').value.trim(), category:document.getElementById('uploadCategorySelect').value, description:document.getElementById('uploadDescInput').value.trim(), video_url, creator_id:state.profile.id, creator_name:document.getElementById('uploadCreatorInput').value.trim()||state.profile.name, creator_bio:document.getElementById('uploadCreatorBioInput').value.trim(), creator_avatar:state.profile.avatarData, views:0 };
-      if (isCloud()) await sb('/rest/v1/videos', { method:'POST', body:JSON.stringify(v) }).catch(()=>{});
-      state.videos.unshift(v); state.stagedFile = null; e.target.reset(); showToast('Video published!'); playVideo(v.id);
-    });
+    }
 
-    document.getElementById('profileBtn').addEventListener('click', () => document.getElementById('profileModal').classList.remove('hidden'));
-    document.getElementById('heroProfileBtn').addEventListener('click', () => document.getElementById('profileModal').classList.remove('hidden'));
-    document.getElementById('closeProfileModal').addEventListener('click', () => document.getElementById('profileModal').classList.add('hidden'));
-    document.getElementById('uploadAvatarBtn').addEventListener('click', () => document.getElementById('avatarFileInput').click());
-    document.getElementById('avatarFileInput').addEventListener('change', (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { state.profile.avatarData = ev.target.result; document.getElementById('modalAvatarPreview').innerHTML = `<img src="${ev.target.result}" class="w-full h-full object-cover"/>`; }; r.readAsDataURL(f); });
-    document.getElementById('clearAvatarBtn').addEventListener('click', () => { state.profile.avatarData = ''; document.getElementById('modalAvatarPreview').textContent = (state.profile.name||'G')[0].toUpperCase(); });
-    document.getElementById('saveProfileBtn').addEventListener('click', () => { state.profile.name = document.getElementById('profileNameInput').value.trim() || 'Guest'; saveLocal('cs_prof', state.profile); document.getElementById('headerProfileName').textContent = state.profile.name; if (state.profile.avatarData) document.getElementById('headerAvatar').innerHTML = `<img src="${state.profile.avatarData}" class="w-full h-full object-cover"/>`; else document.getElementById('headerAvatar').textContent = state.profile.name[0].toUpperCase(); document.getElementById('profileModal').classList.add('hidden'); showToast('Profile saved!'); });
+    function toggleWatchMenu(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const pop = document.getElementById('watchMenuPopover');
+      const isHidden = pop.classList.contains('hidden');
+      closeAllMenus();
+      if (isHidden) pop.classList.remove('hidden');
+    }
 
-    document.getElementById('brandBtn').addEventListener('click', () => switchView('home'));
-    document.getElementById('headerUploadBtn').addEventListener('click', () => switchView('upload'));
-    document.getElementById('heroUploadBtn').addEventListener('click', () => switchView('upload'));
-    document.getElementById('globalSearchInput').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderHome(); });
-    document.getElementById('sortSelect').addEventListener('change', (e) => { state.sortBy = e.target.value; renderHome(); });
-    document.getElementById('quickThemeBtn').addEventListener('click', () => { const o=['dark','light','sun']; state.theme = o[(o.indexOf(state.theme)+1)%3]; document.body.setAttribute('data-theme', state.theme); saveLocal('cs_set', {theme:state.theme,lang:state.lang,isAdmin:state.isAdmin}); });
-    document.querySelectorAll('.theme-choice-btn').forEach((b)=>b.addEventListener('click',()=>{ state.theme=b.getAttribute('data-theme-choice'); document.body.setAttribute('data-theme',state.theme); saveLocal('cs_set',{theme:state.theme,lang:state.lang,isAdmin:state.isAdmin}); }));
-    document.querySelectorAll('.lang-choice-btn').forEach((b)=>b.addEventListener('click',()=>{ state.lang=b.getAttribute('data-lang-choice'); document.documentElement.dir=(state.lang==='ku'||state.lang==='ar')?'rtl':'ltr'; document.querySelectorAll('[data-i18n]').forEach((el)=>{ const k=el.getAttribute('data-i18n'); if (I18N[state.lang][k]) el.textContent=I18N[state.lang][k]; }); saveLocal('cs_set',{theme:state.theme,lang:state.lang,isAdmin:state.isAdmin}); }));
-    document.getElementById('adminUnlockBtn').addEventListener('click', () => { if (document.getElementById('adminPassInput').value===ADMIN_PASSCODE) { state.isAdmin=true; document.getElementById('adminLockBtn').classList.remove('hidden'); document.getElementById('adminStatusText').textContent='Owner mode unlocked.'; saveLocal('cs_set',{theme:state.theme,lang:state.lang,isAdmin:true}); } else showToast('Wrong passcode.'); });
-    document.getElementById('adminLockBtn').addEventListener('click', () => { state.isAdmin=false; document.getElementById('adminLockBtn').classList.add('hidden'); document.getElementById('adminStatusText').textContent='Owner mode locked.'; saveLocal('cs_set',{theme:state.theme,lang:state.lang,isAdmin:false}); });
+    function closeAllMenus() {
+      openMenuKey = null;
+      document.querySelectorAll('.menu-popover').forEach(el => el.classList.add('hidden'));
+    }
 
-    renderRatingPicker();
-    document.body.setAttribute('data-theme', state.theme);
-    document.getElementById('headerProfileName').textContent = state.profile.name;
-    document.getElementById('uploadCreatorInput').value = state.profile.name;
-    document.getElementById('commentAuthorInput').value = state.profile.name;
-    refreshCloud();
-    if (isCloud()) setInterval(refreshCloud, 8000);
-    lucide.createIcons();
+    document.addEventListener('click', () => closeAllMenus());
+
+    // Interactions
+    async function toggleLike(videoId) {
+      const existing = likes.find(x => x.video_id === videoId && x.user_id === profile.id);
+      if (existing) {
+        likes = likes.filter(x => !(x.video_id === videoId && x.user_id === profile.id));
+        if (isCloud()) {
+          await sbFetch(`likes?video_id=eq.${encodeURIComponent(videoId)}&user_id=eq.${encodeURIComponent(profile.id)}`, { method: 'DELETE' }).catch(() => {});
+        }
+      } else {
+        likes.push({ video_id: videoId, user_id: profile.id });
+        if (isCloud()) {
+          await sbFetch('likes', { method: 'POST', body: JSON.stringify({ video_id: videoId, user_id: profile.id }) }).catch(() => {});
+        }
+      }
+      if (!isCloud()) saveLocalData();
+      renderAll();
+    }
+
+    async function toggleSave(videoId) {
+      const existing = saves.find(x => x.video_id === videoId && x.user_id === profile.id);
+      if (existing) {
+        saves = saves.filter(x => !(x.video_id === videoId && x.user_id === profile.id));
+        showToast('Removed from Saved');
+        if (isCloud()) {
+          await sbFetch(`saves?video_id=eq.${encodeURIComponent(videoId)}&user_id=eq.${encodeURIComponent(profile.id)}`, { method: 'DELETE' }).catch(() => {});
+        }
+      } else {
+        saves.push({ video_id: videoId, user_id: profile.id });
+        showToast('Saved!');
+        if (isCloud()) {
+          await sbFetch('saves', { method: 'POST', body: JSON.stringify({ video_id: videoId, user_id: profile.id }) }).catch(() => {});
+        }
+      }
+      if (!isCloud()) saveLocalData();
+      renderAll();
+    }
+
+    async function rateVideo(videoId, score) {
+      const existing = ratings.find(x => x.video_id === videoId && x.user_id === profile.id);
+      if (existing) {
+        existing.score = score;
+        if (isCloud()) {
+          await sbFetch(`ratings?video_id=eq.${encodeURIComponent(videoId)}&user_id=eq.${encodeURIComponent(profile.id)}`, {
+            method: 'PATCH',
+            body: JSON.stringify({ score })
+          }).catch(() => {});
+        }
+      } else {
+        ratings.push({ video_id: videoId, user_id: profile.id, score });
+        if (isCloud()) {
+          await sbFetch('ratings', { method: 'POST', body: JSON.stringify({ video_id: videoId, user_id: profile.id, score }) }).catch(() => {});
+        }
+      }
+      if (!isCloud()) saveLocalData();
+      showToast(`Rated ${score}/10`);
+      renderAll();
+    }
+
+    async function submitComment(e) {
+      e.preventDefault();
+      const input = document.getElementById('commentInput');
+      const text = input.value.trim();
+      if (!text || !currentVideoId) return;
+
+      const c = {
+        id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        video_id: currentVideoId,
+        user_id: profile.id,
+        user_name: profile.name || 'Guest',
+        user_avatar: profile.avatar || '🌟',
+        user_avatar_img: profile.avatarImg || '',
+        text,
+        created_at: new Date().toISOString()
+      };
+      comments.push(c);
+      input.value = '';
+      if (isCloud()) {
+        await sbFetch('comments', { method: 'POST', body: JSON.stringify(c) }).catch(err => showToast('Comment failed'));
+      } else {
+        saveLocalData();
+      }
+      renderAll();
+    }
+
+    async function editComment(commentId) {
+      const c = comments.find(x => x.id === commentId);
+      if (!c || c.user_id !== profile.id) return;
+      const updated = prompt('Edit your comment:', c.text);
+      if (updated === null || !updated.trim()) return;
+      c.text = updated.trim();
+      if (isCloud()) {
+        await sbFetch(`comments?id=eq.${encodeURIComponent(commentId)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ text: c.text })
+        }).catch(() => {});
+      } else {
+        saveLocalData();
+      }
+      renderAll();
+    }
+
+    async function deleteComment(commentId) {
+      const c = comments.find(x => x.id === commentId);
+      if (!c || c.user_id !== profile.id) return;
+      if (!confirm('Delete this comment?')) return;
+      comments = comments.filter(x => x.id !== commentId);
+      if (isCloud()) {
+        await sbFetch(`comments?id=eq.${encodeURIComponent(commentId)}`, { method: 'DELETE' }).catch(() => {});
+      } else {
+        saveLocalData();
+      }
+      renderAll();
+    }
+
+    // Upload Video
+    function openUploadModal() {
+      document.getElementById('uploadCreatorName').value = profile.name || '';
+      switchUploadTab(uploadTab);
+      openModal('uploadModal');
+    }
+
+    function switchUploadTab(tab) {
+      uploadTab = tab;
+      document.getElementById('uploadLocalPane').classList.toggle('hidden', tab !== 'local');
+      document.getElementById('uploadUrlPane').classList.toggle('hidden', tab !== 'url');
+      document.getElementById('tabLocalBtn').className = `py-2 rounded-xl text-sm font-semibold cursor-pointer transition ${tab === 'local' ? 'accent-bg shadow' : 'muted'}`;
+      document.getElementById('tabUrlBtn').className = `py-2 rounded-xl text-sm font-semibold cursor-pointer transition ${tab === 'url' ? 'accent-bg shadow' : 'muted'}`;
+    }
+
+    async function handlePublishVideo(e) {
+      e.preventDefault();
+      const btn = document.getElementById('publishBtn');
+      const title = document.getElementById('uploadTitle').value.trim();
+      const creatorName = document.getElementById('uploadCreatorName').value.trim() || profile.name || 'Creator';
+      const creatorBio = document.getElementById('uploadCreatorBio').value.trim();
+      const category = document.getElementById('uploadCategory').value;
+      const description = document.getElementById('uploadDesc').value.trim();
+
+      let videoUrl = '';
+      btn.disabled = true;
+      btn.textContent = 'Publishing...';
+
+      try {
+        if (uploadTab === 'local') {
+          const file = document.getElementById('uploadFileInput').files[0];
+          if (!file) { showToast('Please select a video file'); return; }
+          videoUrl = isCloud() ? await sbUploadFile(file) : URL.createObjectURL(file);
+        } else {
+          videoUrl = document.getElementById('uploadUrlInput').value.trim();
+          if (!videoUrl) { showToast('Please enter a video or YouTube URL'); return; }
+        }
+
+        const v = {
+          id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          title,
+          description,
+          category,
+          video_url: videoUrl,
+          creator_id: profile.id,
+          creator_name: creatorName,
+          creator_bio: creatorBio,
+          creator_avatar: profile.avatar || '🌟',
+          creator_avatar_img: profile.avatarImg || '',
+          views: 0,
+          created_at: new Date().toISOString()
+        };
+
+        if (isCloud()) {
+          await sbFetch('videos', { method: 'POST', body: JSON.stringify(v) });
+        }
+        videos.unshift(v);
+        if (!isCloud()) saveLocalData();
+
+        e.target.reset();
+        closeModal('uploadModal');
+        showToast('Video published!');
+        renderAll();
+      } catch (err) {
+        console.error(err);
+        showToast('Upload failed: check Supabase setup');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> <span>Publish Video</span>`;
+        lucide.createIcons();
+      }
+    }
+
+    // Edit & Delete Video
+    function openEditVideo(videoId) {
+      const v = videos.find(x => x.id === videoId);
+      if (!v || v.creator_id !== profile.id) return;
+      document.getElementById('editVideoId').value = v.id;
+      document.getElementById('editVideoTitle').value = v.title;
+      document.getElementById('editVideoDesc').value = v.description || '';
+      openModal('editVideoModal');
+    }
+
+    async function saveVideoEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editVideoId').value;
+      const v = videos.find(x => x.id === id);
+      if (!v || v.creator_id !== profile.id) return;
+      v.title = document.getElementById('editVideoTitle').value.trim();
+      v.description = document.getElementById('editVideoDesc').value.trim();
+      if (isCloud()) {
+        await sbFetch(`videos?id=eq.${encodeURIComponent(id)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ title: v.title, description: v.description })
+        }).catch(() => {});
+      } else {
+        saveLocalData();
+      }
+      closeModal('editVideoModal');
+      showToast('Video updated!');
+      renderAll();
+    }
+
+    async function deleteVideo(videoId) {
+      const v = videos.find(x => x.id === videoId);
+      if (!v || v.creator_id !== profile.id) return;
+      if (!confirm('Delete this video permanently?')) return;
+      videos = videos.filter(x => x.id !== videoId);
+      comments = comments.filter(x => x.video_id !== videoId);
+      likes = likes.filter(x => x.video_id !== videoId);
+      saves = saves.filter(x => x.video_id !== videoId);
+      ratings = ratings.filter(x => x.video_id !== videoId);
+      if (isCloud()) {
+        await sbFetch(`videos?id=eq.${encodeURIComponent(videoId)}`, { method: 'DELETE' }).catch(() => {});
+      } else {
+        saveLocalData();
+      }
+      if (currentView === 'watch' && currentVideoId === videoId) navigate('home');
+      else renderAll();
+      showToast('Video deleted');
+    }
+
+    // Profile Modal
+    function openProfileModal() {
+      document.getElementById('profileNameInput').value = profile.name || '';
+      renderProfilePreview();
+      openModal('profileModal');
+    }
+
+    function renderProfilePreview() {
+      document.getElementById('profilePreviewAvatar').innerHTML = profile.avatarImg
+        ? `<img src="${esc(profile.avatarImg)}" class="w-full h-full object-cover" />`
+        : esc(profile.avatar || '🌟');
+      document.getElementById('avatarPicker').innerHTML = AVATARS.map(a =>
+        `<button type="button" onclick="pickAvatar('${a}')" class="h-10 rounded-xl surface-2 text-lg flex items-center justify-center cursor-pointer ${!profile.avatarImg && profile.avatar === a ? 'accent-ring' : ''}">${a}</button>`
+      ).join('');
+    }
+
+    function pickAvatar(a) {
+      profile.avatar = a;
+      profile.avatarImg = '';
+      renderProfilePreview();
+    }
+
+    function handleAvatarUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        profile.avatarImg = reader.result;
+        renderProfilePreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfile() {
+      profile.name = document.getElementById('profileNameInput').value.trim() || 'Guest';
+      localStorage.setItem('cs_prof', JSON.stringify(profile));
+      closeModal('profileModal');
+      showToast('Profile saved!');
+      renderAll();
+    }
+
+    // Settings Modal
+    function openSettingsModal() {
+      applySettings();
+      openModal('settingsModal');
+    }
+
+    // Generic modal helpers
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      lucide.createIcons();
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderCategories();
+      renderDashboard();
+      if (currentView === 'watch') renderWatch();
+      else renderGrid();
+      lucide.createIcons();
+    }
+
+    // Boot
+    applySettings();
+    refreshAll();
+    if (isCloud()) {
+      setInterval(refreshAll, 8000);
+    }
   </script>
 </body>
 </html>
